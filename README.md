@@ -65,23 +65,24 @@ bun install
 
 ## All Scripts
 
-| Command                | Description                                                             |
-| ---------------------- | ----------------------------------------------------------------------- |
-| `bun prepare`          | Installs husky git hooks (runs on `bun install`)                        |
-| `bun typecheck`        | Checks TypeScript types without emitting files                          |
-| `bun lint`             | Runs ESLint to check code quality                                       |
-| `bun lint:fix`         | Runs ESLint with `--fix`                                                |
-| `bun lint:package`     | Lints `package.json` via npm-package-json-lint                          |
-| `bun lint:unused`      | Finds unused files, exports, and dependencies (via knip)                |
-| `bun format`           | Formats all files using Prettier according to .prettierrc rules         |
-| `bun format:check`     | Checks if files are formatted according to Prettier rules               |
-| `bun build`            | Cleans `dist`, then Vite library build (`src/index.ts` + CLI → `dist/`) |
-| `bun test`             | Runs tests using Vitest                                                 |
-| `bun test:coverage`    | Runs tests with a Vitest coverage report                                |
-| `bun habit:hooks`      | Runs this package's own `coding-guide check --branch main` from source  |
-| `bun habit:hooks:full` | Runs `coding-guide check` on the whole repo from source                 |
-| `bun habit:snoozed`    | Lists snoozed keys                                                      |
-| `bun security:check`   | Fails on new high CVEs vs `.cve-lite/baseline.json` (cve-lite-cli)      |
+| Command                  | Description                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `bun prepare`            | Installs husky git hooks (runs on `bun install`)                                        |
+| `bun typecheck`          | Checks TypeScript types without emitting files                                          |
+| `bun lint`               | Runs ESLint to check code quality                                                       |
+| `bun lint:fix`           | Runs ESLint with `--fix`                                                                |
+| `bun lint:package`       | Lints `package.json` via npm-package-json-lint                                          |
+| `bun lint:unused`        | Finds unused files, exports, and dependencies (via knip)                                |
+| `bun format`             | Formats all files using Prettier according to .prettierrc rules                         |
+| `bun format:check`       | Checks if files are formatted according to Prettier rules                               |
+| `bun build`              | Cleans `dist`, then Vite library build (`src/index.ts` + CLI → `dist/`)                 |
+| `bun test`               | Runs tests using Vitest                                                                 |
+| `bun test:coverage`      | Runs tests with a Vitest coverage report                                                |
+| `bun habit:hooks`        | Runs this package's own `coding-guide check --branch main` from source                  |
+| `bun habit:hooks:full`   | Runs `coding-guide check` on the whole repo from source                                 |
+| `bun habit:snoozed`      | Lists snoozed keys                                                                      |
+| `bun security:check`     | Fails on new high CVEs vs `.cve-lite/baseline.json` (cve-lite-cli)                      |
+| `bun security:check:all` | Lists every CVE, ignoring `.cve-lite/baseline.json` (`bun audit`, fails on any finding) |
 
 ## Contributions
 
