@@ -48,7 +48,8 @@
     "habit:hooks": "bun src/cli/coding-guide-cli.ts check --branch main",
     "habit:hooks:full": "bun src/cli/coding-guide-cli.ts check",
     "habit:snoozed": "bun src/cli/coding-guide-cli.ts snooze --list",
-    "security:check": "bunx cve-lite-cli@latest . --fail-on high --ratchet --verbose"
+    "security:check": "bunx cve-lite-cli@latest . --fail-on high --ratchet --verbose",
+    "security:check:all": "bunx cve-lite-cli@latest . --fail-on high --verbose --all"
   },
   "peerDependencies": {
     "eslint": ">=9.0.0",
