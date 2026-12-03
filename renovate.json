@@ -1,6 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>Lichens-Innovation/lichens-dependency-scan//renovate-presets/default"
-  ]
+  "extends": ["local>Lichens-Innovation/lichens-dependency-scan//renovate-presets/default"]
 }
