@@ -1,3 +1,9 @@
+## [2.4.1](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.0...v2.4.1) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** bump minor/patch deps and patch cross-spawn CVE ([#21](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/21)) ([72aa523](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/72aa5238ea92ef4e77525660f365751477d86095))
+
 # [2.4.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.3.4...v2.4.0) (2026-11-27)
 
 
