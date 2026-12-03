@@ -1,3 +1,9 @@
+## [2.4.2](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.1...v2.4.2) (2026-12-03)
+
+### Bug Fixes
+
+* **deps:** patch fast-uri/undici CVEs and bump ts-common ([#23](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/23)) ([01829ea](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/01829ea3a4ce296a54cb61b2a58f6d683fec8a38))
+
 ## [2.4.1](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.0...v2.4.1) (2026-12-03)
 
 ### Bug Fixes
