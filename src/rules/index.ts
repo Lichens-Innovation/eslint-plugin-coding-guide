@@ -7,6 +7,7 @@ import noBindThis from "./no-bind-this.js";
 import noDoubleNegation from "./no-double-negation.js";
 import noExplicitUndefinedOptional from "./no-explicit-undefined-optional.js";
 import noExportedMutableState from "./no-exported-mutable-state.js";
+import noHelperInComponentFile from "./no-helper-in-component-file.js";
 import noHookReturningJsx from "./no-hook-returning-jsx.js";
 import noInlineArrayChainInJsx from "./no-inline-array-chain-in-jsx.js";
 import noInlineAwaitAccess from "./no-inline-await-access.js";
@@ -54,6 +55,7 @@ export const rules = {
   "no-double-negation": noDoubleNegation,
   "no-explicit-undefined-optional": noExplicitUndefinedOptional,
   "no-exported-mutable-state": noExportedMutableState,
+  "no-helper-in-component-file": noHelperInComponentFile,
   "no-hook-returning-jsx": noHookReturningJsx,
   "no-inline-array-chain-in-jsx": noInlineArrayChainInJsx,
   "no-inline-await-access": noInlineAwaitAccess,
