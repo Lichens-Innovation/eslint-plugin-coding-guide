@@ -69,6 +69,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-trivial-usememo",
   "no-non-hook-use-prefix",
   "one-component-per-tsx-file",
+  "no-helper-in-component-file",
   "no-inline-curried-handler",
   "no-inline-guard-chain-handler",
   "prefer-reactnode-over-jsxelement-union",

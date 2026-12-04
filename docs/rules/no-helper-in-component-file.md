@@ -1,0 +1,36 @@
+# coding-guide/no-helper-in-component-file
+
+Disallows module-level helper functions in a `.tsx` file that declares a React component. A helper is any module-level function that is neither a component (PascalCase returning JSX) nor a hook (`use*`) and does not return JSX. Move it, with its types, to a sibling `<component-file-name>.utils.ts` and cover it with unit tests.
+
+Purity doesn't matter: helpers with side effects (store setters, handlers) move out too, for testability and reuse. Only style factories (`*Styles`, e.g. `createStyles`) are exempt. Test files (`*.test.tsx`, `*.spec.tsx`) and `.tsx` files with no component are ignored. Functions declared inside the component body are not checked.
+
+## ❌ Incorrect
+
+```tsx
+// widget.tsx
+export const Widget = ({ isOn }: WidgetProps) => {
+  return <div>{getLabel(isOn)}</div>;
+};
+
+const getLabel = (isOn: boolean): string => (isOn ? "on" : "off");
+```
+
+## ✅ Correct
+
+```ts
+// widget.utils.ts
+export const getLabel = (isOn: boolean): string => (isOn ? "on" : "off");
+```
+
+```tsx
+// widget.tsx
+import { getLabel } from "./widget.utils";
+
+export const Widget = ({ isOn }: WidgetProps) => {
+  return <div>{getLabel(isOn)}</div>;
+};
+```
+
+## Options
+
+This rule has no options.

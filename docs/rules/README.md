@@ -13,6 +13,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`no-double-negation`](no-double-negation.md)                                         | Disallow double negations such as `!isNotBlank(x)`, `!(a !== b)` or an `isNotDisabled` name                |
 | [`no-explicit-undefined-optional`](no-explicit-undefined-optional.md)                 | Use `?` instead of an explicit `\| undefined` on params/properties that support it                         |
 | [`no-exported-mutable-state`](no-exported-mutable-state.md)                           | Disallow exporting a mutable (let/var) module-scoped binding                                               |
+| [`no-helper-in-component-file`](no-helper-in-component-file.md)                       | Disallow module-level helper functions in a component .tsx file — move them to a .utils.ts file            |
 | [`no-hook-returning-jsx`](no-hook-returning-jsx.md)                                   | Disallow a use* hook returning JSX                                                                         |
 | [`no-inline-array-chain-in-jsx`](no-inline-array-chain-in-jsx.md)                     | Disallow chained array methods directly inside a JSX expression                                            |
 | [`no-inline-await-access`](no-inline-await-access.md)                                 | Disallow operating directly on an awaited value, as in `(await promise).property`                          |
