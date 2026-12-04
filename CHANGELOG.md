@@ -1,3 +1,9 @@
+# [2.5.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.2...v2.5.0) (2026-12-04)
+
+### Features
+
+* **rules:** add no-helper-in-component-file ([#24](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/24)) ([f08d148](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/f08d148da855a1e579406104f32e1969b255dbb1))
+
 ## [2.4.2](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.1...v2.4.2) (2026-12-03)
 
 ### Bug Fixes
