@@ -46,6 +46,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`prefer-state-updater-form`](prefer-state-updater-form.md)                           | Prefer the updater-function form of a state setter when the new value depends on the current one           |
 | [`require-aaa-comments`](require-aaa-comments.md)                                     | Require `// arrange`, `// act` and `// assert` comments in multi-statement tests                           |
 | [`require-effect-cleanup`](require-effect-cleanup.md)                                 | Require a cleanup return from a `useEffect` that registers a timer/listener/subscription                   |
+| [`require-named-unmount-cleanup`](require-named-unmount-cleanup.md)                   | Require an unmount-only effect to return a cleanup named `onUnmount` instead of an anonymous function      |
 | [`require-fallback-on-deep-chain`](require-fallback-on-deep-chain.md)                 | Require a `??` fallback on a deep optional chain                                                           |
 | [`require-numeric-enum-initializer`](require-numeric-enum-initializer.md)             | Require an explicit initializer on every enum member                                                       |
 | [`require-usestate-useref-generic`](require-usestate-useref-generic.md)               | Require an explicit generic on `useState()`/`useRef()` when the initial value can't infer one              |
