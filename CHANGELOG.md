@@ -1,3 +1,9 @@
+# [2.6.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.5.0...v2.6.0) (2026-12-08)
+
+### Features
+
+* **cli:** separate jscpd thresholds for tsx files ([#25](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/25)) ([b9daa9c](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/b9daa9cdeb715e5d600e9a29ddcf5784f60b0b5a))
+
 # [2.5.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.4.2...v2.5.0) (2026-12-04)
 
 ### Features
