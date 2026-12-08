@@ -2,12 +2,12 @@
 
 The package also ships `coding-guide`, a pure TypeScript replacement for [habit-hooks](https://github.com/habit-hooks/habit-hooks): no Python, no `uv`, only this devDependency. It runs four sensors, filters their findings through transformers and prints a coaching guide per smell.
 
-| Sensor    | What it reports                                                                       |
-| --------- | ------------------------------------------------------------------------------------- |
-| `eslint`  | Every message of the project's own ESLint config (rule ids, mapped to smells)         |
-| `knip`    | Unused files, exports, dependencies, class members (+ test-only dead code)            |
-| `comment` | Own-line comments (`//` ≥ 10 chars, block/JSDoc ≥ 15 chars) — `eslint-disable` exempt |
-| `jscpd`   | Duplicated code (project `.jscpd.json`, else `src` with 5 lines / 50 tokens)          |
+| Sensor    | What it reports                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| `eslint`  | Every message of the project's own ESLint config (rule ids, mapped to smells)                              |
+| `knip`    | Unused files, exports, dependencies, class members (+ test-only dead code)                                 |
+| `comment` | Own-line comments (`//` ≥ 10 chars, block/JSDoc ≥ 15 chars) — `eslint-disable` exempt                      |
+| `jscpd`   | Duplicated code (project `.jscpd.json`, else `src` with 5 lines / 50 tokens); `.tsx` 15 lines / 150 tokens |
 
 `eslint` and `typescript` are resolved from your project; `knip` and `jscpd` come with this package.
 
@@ -62,6 +62,8 @@ Every key is optional; unknown keys are rejected.
   }
 }
 ```
+
+`.tsx` component files are more verbose, so jscpd scans them in a separate pass with their own thresholds: `"sensors": { "jscpd": { "tsx": { "minLines": 15, "minTokens": 150 } } }` (defaults shown). Every other format keeps the project `.jscpd.json` (or the 5 lines / 50 tokens fallback); duplicates between two `.tsx` files are only reported by the `.tsx` pass.
 
 - `smells` are merged over a built-in preset that already declares every `coding-guide/*` rule and the usual ESLint rules with their guide. Severities: `enforced` (blocks), `suggested` (printed, does not block), `disabled`.
 - `uncoached` decides what happens to a smell with no severity: `suggest` (default), `ignore` or `enforce`.

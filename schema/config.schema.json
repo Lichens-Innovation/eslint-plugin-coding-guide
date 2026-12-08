@@ -34,7 +34,22 @@
       "properties": {
         "eslint": { "$ref": "#/definitions/sensorToggle" },
         "knip": { "$ref": "#/definitions/sensorToggle" },
-        "jscpd": { "$ref": "#/definitions/sensorToggle" },
+        "jscpd": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "disabled": { "type": "boolean" },
+            "tsx": {
+              "description": "Duplication thresholds for .tsx component files, scanned separately from the other formats (which keep .jscpd.json or 5 lines / 50 tokens).",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minLines": { "type": "integer", "minimum": 1, "default": 15 },
+                "minTokens": { "type": "integer", "minimum": 1, "default": 150 }
+              }
+            }
+          }
+        },
         "comment": {
           "type": "object",
           "additionalProperties": false,

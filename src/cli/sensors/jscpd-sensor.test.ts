@@ -55,4 +55,37 @@ describe("jscpdSensor", () => {
     // assert
     expect(findings.flatMap((finding) => finding.issues.map((issue) => issue.key))).toEqual(["src/feature/first.ts"]);
   });
+
+  describe("component files (.tsx)", () => {
+    const reportedKeys = async (sensors: object): Promise<string[]> => {
+      const { findings } = await collectFindings({ config: project.config({ sensors }), mode: { kind: "all" } });
+      return findings.flatMap((finding) => finding.issues.map((issue) => issue.key)).sort();
+    };
+
+    beforeEach(() => {
+      project.write("src/components/first.tsx", DUPLICATED_BLOCK);
+      project.write("src/components/second.tsx", DUPLICATED_BLOCK.replace("describePoint", "describeOther"));
+    });
+
+    it("applies the higher default thresholds to .tsx duplicates only", async () => {
+      // act
+      const keys = await reportedKeys(JSCPD_ONLY_SENSORS);
+
+      // assert
+      expect(keys).toEqual(["src/feature/first.ts", "src/feature/second.ts"]);
+    });
+
+    it("reports .tsx duplicates above the configured tsx thresholds", async () => {
+      // act
+      const keys = await reportedKeys({ ...JSCPD_ONLY_SENSORS, jscpd: { tsx: { minLines: 5, minTokens: 50 } } });
+
+      // assert
+      expect(keys).toEqual([
+        "src/components/first.tsx",
+        "src/components/second.tsx",
+        "src/feature/first.ts",
+        "src/feature/second.ts",
+      ]);
+    });
+  });
 });
