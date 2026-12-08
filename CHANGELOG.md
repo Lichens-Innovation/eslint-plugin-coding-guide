@@ -1,3 +1,9 @@
+# [2.7.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.6.0...v2.7.0) (2026-12-08)
+
+### Features
+
+* **rules:** add require-named-unmount-cleanup ([#26](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/26)) ([9e0fdee](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/9e0fdee20a3d694a60516b758a97e555785e57d4))
+
 # [2.6.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.5.0...v2.6.0) (2026-12-08)
 
 ### Features
