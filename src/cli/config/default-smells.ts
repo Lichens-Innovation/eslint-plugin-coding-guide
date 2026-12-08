@@ -76,6 +76,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "prefer-props-with-children",
   "hoist-static-component-constants",
   "require-effect-cleanup",
+  "require-named-unmount-cleanup",
   "prefer-state-updater-form",
   "require-usestate-useref-generic",
   "prefer-element-ref-type",
