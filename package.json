@@ -64,10 +64,10 @@
     }
   },
   "dependencies": {
-    "@lichens-innovation/ts-common": "1.31.0",
-    "@typescript-eslint/utils": "8.74.0",
+    "@lichens-innovation/ts-common": "1.31.1",
+    "@typescript-eslint/utils": "8.75.0",
     "jscpd": "5.4.3",
-    "knip": "6.50.0"
+    "knip": "6.53.0"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "21.3.0",
@@ -78,7 +78,7 @@
     "@semantic-release/github": "12.0.11",
     "@semantic-release/npm": "13.2.0",
     "@types/node": "26.6.11",
-    "@typescript-eslint/rule-tester": "8.74.0",
+    "@typescript-eslint/rule-tester": "8.75.0",
     "@vitest/coverage-v8": "5.1.2",
     "commitlint": "21.3.0",
     "eslint": "10.16.0",
@@ -87,19 +87,20 @@
     "globals": "17.15.0",
     "husky": "9.1.7",
     "jiti": "2.7.0",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "npm-package-json-lint": "11.4.0",
     "prettier": "3.10.2",
     "rimraf": "6.1.4",
-    "semantic-release": "26.0.1",
+    "semantic-release": "26.0.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "unplugin-dts": "1.1.2",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "overrides": {
-    "cross-spawn": "7.1.2"
+    "cross-spawn": "7.1.2",
+    "minimatch": "11.0.11"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,cjs,mjs}": [

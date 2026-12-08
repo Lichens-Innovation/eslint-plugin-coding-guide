@@ -36,12 +36,15 @@ describe("loadConfig", () => {
   });
 
   it.each`
-    content                                    | problem
-    ${{ unknown: true }}                       | ${'unknown key(s) "unknown"'}
-    ${{ uncoached: "maybe" }}                  | ${"expected one of suggest, ignore, enforce"}
-    ${{ smells: { a: { severity: "high" } } }} | ${"expected one of enforced, suggested, disabled"}
-    ${{ sensors: { eslint: { args: [] } } }}   | ${'unknown key(s) "args"'}
-    ${{ files: "src" }}                        | ${"expected a list of strings"}
+    content                                             | problem
+    ${{ unknown: true }}                                | ${'unknown key(s) "unknown"'}
+    ${{ uncoached: "maybe" }}                           | ${"expected one of suggest, ignore, enforce"}
+    ${{ smells: { a: { severity: "high" } } }}          | ${"expected one of enforced, suggested, disabled"}
+    ${{ sensors: { eslint: { args: [] } } }}            | ${'unknown key(s) "args"'}
+    ${{ files: "src" }}                                 | ${"expected a list of strings"}
+    ${{ sensors: { jscpd: { tsx: { lines: 3 } } } }}    | ${'unknown key(s) "lines"'}
+    ${{ sensors: { jscpd: { tsx: { minLines: 0 } } } }} | ${"expected an integer >= 1"}
+    ${{ sensors: { jscpd: { tsx: 20 } } }}              | ${"expected an object"}
   `("rejects $content", ({ content, problem }) => {
     // arrange
     project.write(".coding-guide/config.json", JSON.stringify(content));

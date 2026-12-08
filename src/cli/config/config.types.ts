@@ -16,11 +16,20 @@ interface CommentSensorConfig extends SensorToggle {
   blockMinLength?: number;
 }
 
+export interface DuplicationThresholds {
+  minLines?: number;
+  minTokens?: number;
+}
+
+interface JscpdSensorConfig extends SensorToggle {
+  tsx?: DuplicationThresholds;
+}
+
 interface SensorsConfig {
   eslint?: SensorToggle;
   knip?: SensorToggle;
   comment?: CommentSensorConfig;
-  jscpd?: SensorToggle;
+  jscpd?: JscpdSensorConfig;
 }
 
 interface ScopeConfig {

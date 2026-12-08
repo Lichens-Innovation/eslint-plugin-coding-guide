@@ -9,9 +9,10 @@ const SCOPE_KEYS = ["branchBase"];
 const SENSOR_KEYS: Record<string, string[]> = {
   eslint: ["disabled"],
   knip: ["disabled"],
-  jscpd: ["disabled"],
+  jscpd: ["disabled", "tsx"],
   comment: ["disabled", "singleLineMinLength", "blockMinLength"],
 };
+const THRESHOLD_KEYS = ["minLines", "minTokens"];
 const SMELL_KEYS = ["severity", "guide"];
 const SEVERITIES = ["enforced", "suggested", "disabled"];
 const UNCOACHED_POLICIES = ["suggest", "ignore", "enforce"];
@@ -42,11 +43,23 @@ const requireOneOf = (value: unknown, allowed: string[], where: string): void =>
   if (typeof value !== "string" || !allowed.includes(value)) fail(where, `expected one of ${allowed.join(", ")}`);
 };
 
+const requirePositiveInteger = (value: unknown, where: string): void => {
+  if (!Number.isInteger(value) || (value as number) < 1) fail(where, "expected an integer >= 1");
+};
+
+const validateThresholds = (value: unknown, where: string): void => {
+  const thresholds = requireObject(value, where);
+  rejectUnknownKeys(thresholds, THRESHOLD_KEYS, where);
+  Object.entries(thresholds).forEach(([key, threshold]) => requirePositiveInteger(threshold, `${where}.${key}`));
+};
+
 const validateSensors = (value: unknown): void => {
   const sensors = requireObject(value, "sensors");
   rejectUnknownKeys(sensors, Object.keys(SENSOR_KEYS), "sensors");
   Object.entries(sensors).forEach(([name, sensor]) => {
-    rejectUnknownKeys(requireObject(sensor, `sensors.${name}`), SENSOR_KEYS[name] ?? [], `sensors.${name}`);
+    const sensorObject = requireObject(sensor, `sensors.${name}`);
+    rejectUnknownKeys(sensorObject, SENSOR_KEYS[name] ?? [], `sensors.${name}`);
+    if (!isNullish(sensorObject.tsx)) validateThresholds(sensorObject.tsx, `sensors.${name}.tsx`);
   });
 };
 
