@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
@@ -30,7 +31,7 @@ const isReactionCallee = ({ callee, reactionNames, namespaceNames }: IsReactionC
   }
 
   const objectName = getReactionMemberObjectName(callee);
-  return objectName !== undefined && namespaceNames.has(objectName);
+  return !isNullish(objectName) && namespaceNames.has(objectName);
 };
 
 export default createRule({

@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 
-import { isBlank } from "@lichens-innovation/ts-common";
+import { isBlank, isNullish } from "@lichens-innovation/ts-common";
 
 import { CliError } from "../cli-error.js";
 import { loadConfig } from "../config/load-config.js";
@@ -26,11 +26,11 @@ const normalizeArgs = (args: string[]): string[] =>
 
 const scopeModeOf = (values: CheckValues): ScopeMode => {
   const chosen = [values.staged, values.branch, values.since, values.file, values.all].filter(
-    (value) => value !== undefined && value !== false
+    (value) => !isNullish(value) && value !== false
   );
   if (chosen.length > 1) throw new CliError("--staged, --branch, --since, --file and --all are mutually exclusive");
   if (values.staged) return { kind: "staged" };
-  if (values.branch !== undefined)
+  if (!isNullish(values.branch))
     return isBlank(values.branch) ? { kind: "branch" } : { kind: "branch", base: values.branch };
   if (values.since) return { kind: "since", ref: values.since };
   if (values.file) return { kind: "file", file: values.file };

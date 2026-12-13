@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-import { safeJsonParse } from "@lichens-innovation/ts-common";
+import { isNullish, safeJsonParse } from "@lichens-innovation/ts-common";
 
 import { toPosixPath } from "../../utils/file.utils.js";
 import { CliError } from "../cli-error.js";
@@ -29,7 +29,7 @@ export const loadSnoozeIndex = (config: LoadedConfig): string[] => {
 export const loadSnoozeIndexAt = (config: LoadedConfig, revision: string): string[] => {
   const path = toPosixPath(relative(config.cwd, indexPath(config)));
   const content = fileAtRevision(config.cwd, revision, path);
-  return content === undefined ? [] : parseIndex(`${revision}:${path}`, content);
+  return isNullish(content) ? [] : parseIndex(`${revision}:${path}`, content);
 };
 
 export const saveSnoozeIndex = (config: LoadedConfig, keys: string[]): void => {

@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
@@ -55,7 +56,7 @@ const isEachCallee = (callee: TSESTree.Expression): callee is TSESTree.MemberExp
   TEST_FUNCTIONS.has(getRootIdentifierName(callee.object) ?? "");
 
 const isCell = (cell: TSESTree.ArrayExpression["elements"][number]): cell is TSESTree.Expression =>
-  cell !== null && cell.type !== "SpreadElement";
+  !isNullish(cell) && cell.type !== "SpreadElement";
 
 const toRow = (element: TSESTree.ArrayExpression["elements"][number]): Row | null => {
   if (element?.type !== "ArrayExpression") return null;
@@ -69,7 +70,7 @@ const isTupleTable = (argument?: TSESTree.CallExpressionArgument): argument is T
   argument.elements.every((element) => element?.type === "ArrayExpression");
 
 const getRows = (table: TSESTree.ArrayExpression): Row[] | null => {
-  const rows = table.elements.map(toRow).filter((row) => row !== null);
+  const rows = table.elements.map(toRow).filter((row) => !isNullish(row));
   return rows.length === table.elements.length ? rows : null;
 };
 
@@ -127,7 +128,7 @@ const buildReplacements = ({ sourceCode, node, rows }: BuildReplacementsArgs): R
   if (!names || !firstParam || !lastParam || rows.some((row) => row.length !== names.length)) return null;
 
   const newTitle = renameTitle({ title: title.value, names });
-  if (newTitle === null) return null;
+  if (isNullish(newTitle)) return null;
 
   const indent = getLineIndent({ sourceCode, node });
   const quote = title.raw[0] ?? '"';

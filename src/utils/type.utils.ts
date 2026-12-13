@@ -1,19 +1,24 @@
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
-import type { Type } from "typescript";
+import ts, { type Type } from "typescript";
 
-// Mirrors ts.TypeFlags bits to avoid a runtime `typescript` dependency; Types come from the consumer's parser. habit-hooks-disable non-essential-comment
-const TYPE_FLAG_UNDEFINED = 4;
-const TYPE_FLAG_NULL = 8;
-const TYPE_FLAG_VOID = 16;
-const TYPE_FLAG_STRING = 32;
-const TYPE_FLAG_STRING_LITERAL = 1024;
-const TYPE_FLAG_TEMPLATE_LITERAL = 4194304;
-const TYPE_FLAG_STRING_MAPPING = 8388608;
+// TypeFlags bit values change between TypeScript majors (5.x vs 6.x), so read them from the consumer's `typescript` peer instead of hardcoding them. habit-hooks-disable non-essential-comment
+const {
+  Any: TYPE_FLAG_ANY,
+  Unknown: TYPE_FLAG_UNKNOWN,
+  Undefined: TYPE_FLAG_UNDEFINED,
+  Null: TYPE_FLAG_NULL,
+  Void: TYPE_FLAG_VOID,
+  String: TYPE_FLAG_STRING,
+  StringLiteral: TYPE_FLAG_STRING_LITERAL,
+  TemplateLiteral: TYPE_FLAG_TEMPLATE_LITERAL,
+  StringMapping: TYPE_FLAG_STRING_MAPPING,
+  Boolean: TYPE_FLAG_BOOLEAN,
+  BooleanLiteral: TYPE_FLAG_BOOLEAN_LITERAL,
+  Never: TYPE_FLAG_NEVER,
+  TypeParameter: TYPE_FLAG_TYPE_PARAMETER,
+} = ts.TypeFlags;
 const STRING_FLAGS =
   TYPE_FLAG_STRING | TYPE_FLAG_STRING_LITERAL | TYPE_FLAG_TEMPLATE_LITERAL | TYPE_FLAG_STRING_MAPPING;
-const TYPE_FLAG_BOOLEAN = 256;
-const TYPE_FLAG_BOOLEAN_LITERAL = 8192;
-const TYPE_FLAG_NEVER = 262144;
 const NULLISH_FLAGS = TYPE_FLAG_UNDEFINED | TYPE_FLAG_NULL | TYPE_FLAG_VOID;
 const BOOLEANISH_FLAGS = TYPE_FLAG_BOOLEAN | TYPE_FLAG_BOOLEAN_LITERAL | TYPE_FLAG_NEVER | NULLISH_FLAGS;
 
@@ -53,3 +58,19 @@ export const isBooleanishType = (type?: Type): boolean => {
   if (type.isUnion()) return type.types.every(isBooleanishType);
   return false;
 };
+
+const getUnionMembers = (type: Type): Type[] => (type.isUnion() ? type.types : [type]);
+
+const hasMemberWithFlags = (type: Type, flags: number): boolean =>
+  getUnionMembers(type).some((member) => (member.flags & flags) !== 0);
+
+export const hasNullishMember = (type: Type): boolean => hasMemberWithFlags(type, NULLISH_FLAGS);
+
+export const hasNullMember = (type: Type): boolean => hasMemberWithFlags(type, TYPE_FLAG_NULL);
+
+export const hasUndefinedMember = (type: Type): boolean =>
+  hasMemberWithFlags(type, TYPE_FLAG_UNDEFINED | TYPE_FLAG_VOID);
+
+/** True when the type is concrete enough to reason about its nullability (not `any`, `unknown` or a type parameter). habit-hooks-disable non-essential-comment */
+export const isResolvedType = (type?: Type): type is Type =>
+  !!type && !hasMemberWithFlags(type, TYPE_FLAG_ANY | TYPE_FLAG_UNKNOWN | TYPE_FLAG_TYPE_PARAMETER);

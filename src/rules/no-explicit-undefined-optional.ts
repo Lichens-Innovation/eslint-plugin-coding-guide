@@ -85,7 +85,7 @@ export default createRule({
         const target = getOptionalTarget(node);
         if (!target) return;
 
-        const alreadyOptional = target.optional === true;
+        const alreadyOptional = target.optional;
         const fix =
           remaining.length === 1
             ? buildFix({ node, replacementText: sourceCode.getText(remaining[0]), alreadyOptional })

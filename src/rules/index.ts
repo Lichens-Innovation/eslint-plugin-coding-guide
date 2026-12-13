@@ -4,6 +4,7 @@ import maxConditionalChainComplexity from "./max-conditional-chain-complexity.js
 import maxFilesPerFolder from "./max-files-per-folder.js";
 import maxParamsProject from "./max-params-project.js";
 import noBindThis from "./no-bind-this.js";
+import noBooleanLiteralCompare from "./no-boolean-literal-compare.js";
 import noDoubleNegation from "./no-double-negation.js";
 import noExplicitUndefinedOptional from "./no-explicit-undefined-optional.js";
 import noExportedMutableState from "./no-exported-mutable-state.js";
@@ -53,6 +54,7 @@ export const rules = {
   "max-files-per-folder": maxFilesPerFolder,
   "max-params-project": maxParamsProject,
   "no-bind-this": noBindThis,
+  "no-boolean-literal-compare": noBooleanLiteralCompare,
   "no-double-negation": noDoubleNegation,
   "no-explicit-undefined-optional": noExplicitUndefinedOptional,
   "no-exported-mutable-state": noExportedMutableState,

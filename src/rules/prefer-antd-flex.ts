@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -36,7 +37,7 @@ const resolveIsAntdProject = (directory: string): boolean => {
 
 const isAntdProject = (directory: string): boolean => {
   const cached = usesAntdByDirectory.get(directory);
-  if (cached !== undefined) return cached;
+  if (!isNullish(cached)) return cached;
 
   const result = resolveIsAntdProject(directory);
   usesAntdByDirectory.set(directory, result);
@@ -66,7 +67,7 @@ const collectClassStrings = (node: TSESTree.Node): string[] => {
 };
 
 const hasFlexClass = (attribute: TSESTree.JSXAttribute): boolean =>
-  attribute.value !== null &&
+  !isNullish(attribute.value) &&
   collectClassStrings(attribute.value).some((classes) => classes.split(/\s+/).includes(FLEX_CLASS));
 
 const isDivElement = (node: TSESTree.JSXOpeningElement): boolean =>

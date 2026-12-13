@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESTree } from "@typescript-eslint/utils";
 
 export type FunctionLike =
@@ -57,7 +58,7 @@ export const isNegation = (node: TSESTree.Node): node is TSESTree.UnaryExpressio
 export const isUndefinedIdentifier = (node: TSESTree.Node): boolean =>
   node.type === "Identifier" && node.name === "undefined";
 
-export const isNullLiteral = (node: TSESTree.Node): boolean => node.type === "Literal" && node.value === null;
+export const isNullLiteral = (node: TSESTree.Node): boolean => node.type === "Literal" && isNullish(node.value);
 
 export const isNullOrUndefined = (node: TSESTree.Node): boolean => isNullLiteral(node) || isUndefinedIdentifier(node);
 

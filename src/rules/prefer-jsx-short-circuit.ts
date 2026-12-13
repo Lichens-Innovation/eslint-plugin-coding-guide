@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
@@ -126,7 +127,7 @@ const formatBooleanTest = (args: StateNodeArgs): string | null => {
   if (node.type === "LogicalExpression" && node.operator === "&&") {
     const left = formatBooleanTest({ state, node: node.left });
     const right = formatBooleanTest({ state, node: node.right });
-    return left === null || right === null ? null : `${left} && ${right}`;
+    return isNullish(left) || isNullish(right) ? null : `${left} && ${right}`;
   }
   if (needsBooleanCoerce(args)) return coerceText(args);
   return state.sourceCode.getText(node);
@@ -142,7 +143,7 @@ const checkTernary = ({ state, node }: StateNodeArgs<TSESTree.Node>): void => {
     messageId: "preferShortCircuit",
     fix: (fixer) => {
       const testText = formatBooleanTest({ state, node: node.test });
-      if (testText === null) return null;
+      if (isNullish(testText)) return null;
       const consequentText = getTextPreservingParens({ state, node: node.consequent });
       return fixer.replaceText(node, `${testText} && ${consequentText}`);
     },
@@ -161,7 +162,7 @@ const checkShortCircuit = ({ state, node }: StateNodeArgs<TSESTree.Node>): void 
       node: leaf,
       messageId: isStringGuard({ state, node: leaf }) ? "requireBlankGuard" : "requireBooleanGuard",
       data: { expr: state.sourceCode.getText(leaf) },
-      fix: replacement === null ? null : (fixer) => fixer.replaceText(leaf, replacement),
+      fix: isNullish(replacement) ? null : (fixer) => fixer.replaceText(leaf, replacement),
     });
   }
 };

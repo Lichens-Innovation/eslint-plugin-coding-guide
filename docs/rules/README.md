@@ -10,6 +10,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`max-files-per-folder`](max-files-per-folder.md)                                     | Enforce a maximum number of source files per folder                                                        |
 | [`max-params-project`](max-params-project.md)                                         | Enforce a maximum number of parameters on project-owned functions                                          |
 | [`no-bind-this`](no-bind-this.md)                                                     | Disallow `.bind(this)` — use an arrow function instead                                                     |
+| [`no-boolean-literal-compare`](no-boolean-literal-compare.md)                         | Disallow comparing a boolean to `true`/`false` — use the value or its negation directly                    |
 | [`no-double-negation`](no-double-negation.md)                                         | Disallow double negations such as `!isNotBlank(x)`, `!(a !== b)` or an `isNotDisabled` name                |
 | [`no-explicit-undefined-optional`](no-explicit-undefined-optional.md)                 | Use `?` instead of an explicit `\| undefined` on params/properties that support it                         |
 | [`no-exported-mutable-state`](no-exported-mutable-state.md)                           | Disallow exporting a mutable (let/var) module-scoped binding                                               |
@@ -37,7 +38,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`prefer-get-error-message`](prefer-get-error-message.md)                             | Prefer `getErrorMessage(error)` over a manual `error instanceof Error ? error.message : …` ternary         |
 | [`prefer-includes-over-or-chain`](prefer-includes-over-or-chain.md)                   | Prefer `Array#includes` over a chain of `===` comparisons against the same value                           |
 | [`prefer-jsx-short-circuit`](prefer-jsx-short-circuit.md)                             | Prefer `&&` short-circuit for optional JSX, with a boolean left side                                       |
-| [`prefer-nullish-helpers`](prefer-nullish-helpers.md)                                 | Prefer `isNullish`/`!isNullish` over a manual null-and-undefined comparison pair                           |
+| [`prefer-nullish-helpers`](prefer-nullish-helpers.md)                                 | Prefer `isNullish`/`!isNullish` over manual comparisons to `null` and `undefined`                          |
 | [`prefer-positive-condition`](prefer-positive-condition.md)                           | Prefer a positive condition in a ternary over a negated one with swapped branches                          |
 | [`prefer-props-with-children`](prefer-props-with-children.md)                         | Prefer `PropsWithChildren<Props>` over a hand-declared `children` property                                 |
 | [`prefer-reactnode-over-jsxelement-union`](prefer-reactnode-over-jsxelement-union.md) | Prefer `ReactNode` over a `JSX.Element \| null \| undefined` union                                         |

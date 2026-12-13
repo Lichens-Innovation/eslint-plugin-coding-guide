@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
@@ -57,7 +58,7 @@ export default createRule({
         if (!comparisons) return;
 
         const lhsText = getSharedLhsText(comparisons);
-        if (lhsText === undefined) return;
+        if (isNullish(lhsText)) return;
 
         context.report({
           node,

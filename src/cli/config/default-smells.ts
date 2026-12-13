@@ -60,6 +60,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-exported-mutable-state",
   "no-inline-object-param-type",
   "prefer-nullish-helpers",
+  "no-boolean-literal-compare",
   "require-fallback-on-deep-chain",
   "no-inline-render-function",
   "no-jsx-in-variable",

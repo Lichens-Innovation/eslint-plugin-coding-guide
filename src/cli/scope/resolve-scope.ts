@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -87,7 +88,7 @@ const baseRevision = (mode: ScopeMode, config: LoadedConfig): string | undefined
 
 const unsnoozedKeys = (mode: ScopeMode, config: LoadedConfig): string[] => {
   const revision = baseRevision(mode, config);
-  if (revision === undefined) return [];
+  if (isNullish(revision)) return [];
   const current = new Set(loadSnoozeIndex(config));
   return loadSnoozeIndexAt(config, revision).filter((key) => !current.has(key));
 };
