@@ -1,3 +1,9 @@
+# [2.8.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.7.0...v2.8.0) (2026-12-13)
+
+### Features
+
+* **rules:** add no-boolean-literal-compare, extend prefer-nullish-helpers ([8ab8733](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/8ab873332020e206ecac154a0d244ef318de172e))
+
 # [2.7.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.6.0...v2.7.0) (2026-12-08)
 
 ### Features
