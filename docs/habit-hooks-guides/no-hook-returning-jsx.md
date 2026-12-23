@@ -1,6 +1,6 @@
 A function named `useFoo` that returns JSX blurs the one clean separation React gives you for free: hooks own data and behaviour, components own rendering. Once a "hook" returns markup, every caller has to render its result specially, it can't be tested as pure data, and the name now lies about what kind of thing it is.
 
-**What triggers**: a `function` declaration or variable-assigned arrow named `use[A-Z]…` whose concise body is JSX, or that contains a `return <…/>` (returns inside nested functions don't count). No autofix.
+**What triggers**: a `function` declaration or variable-assigned arrow named `use[A-Z]…` whose concise body is JSX, or that contains a `return <…/>` (returns inside nested functions don't count). A ternary or `&&` / `||` / `??` with a JSX branch counts as JSX: `count > 0 ? <Badge /> : null`. No autofix.
 
 **Fix**:
 

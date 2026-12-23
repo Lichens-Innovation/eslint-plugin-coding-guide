@@ -10,10 +10,9 @@ interface NonReferencePositionArgs {
 }
 
 const isNonReferencePosition = ({ node, key }: NonReferencePositionArgs): boolean => {
-  if ((node.type === "MemberExpression" || node.type === "MethodDefinition") && key === "property" && !node.computed) {
-    return true;
-  }
-  if (node.type === "Property" && key === "key" && !node.computed) return true;
+  if (node.type === "MemberExpression" && key === "property") return !node.computed;
+  if (node.type === "MethodDefinition" && key === "property") return !node.computed;
+  if (node.type === "Property" && key === "key") return !node.computed;
   return false;
 };
 

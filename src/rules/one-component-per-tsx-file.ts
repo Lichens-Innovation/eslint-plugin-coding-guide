@@ -4,7 +4,7 @@ import type { TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../create-rule.js";
 import type { FunctionLike } from "../utils/ast.utils.js";
 import { isTsxFile } from "../utils/file.utils.js";
-import { functionReturnsJsx, isHookName, unwrapComponentFunction } from "../utils/react.utils.js";
+import { functionReturnsJsx, isHookName, startsWithUppercase, unwrapComponentFunction } from "../utils/react.utils.js";
 
 interface ComponentDecl {
   node: TSESTree.Node;
@@ -40,8 +40,10 @@ interface CollectFromExportDefaultArgs {
 // Label of an anonymous default export: it has no name to check, its JSX return is enough. habit-hooks-disable non-essential-comment
 const DEFAULT_EXPORT_NAME = "default export";
 
-const isComponentName = (name: string): boolean =>
-  name === DEFAULT_EXPORT_NAME || (/^[A-Z]/.test(name) && !isHookName(name));
+const isComponentName = (name: string): boolean => {
+  if (name === DEFAULT_EXPORT_NAME) return true;
+  return startsWithUppercase(name) && !isHookName(name);
+};
 
 const tryAddComponent = ({ found, node, name }: TryAddComponentArgs): void => {
   if (isBlank(name) || !isComponentName(name)) return;

@@ -2,6 +2,7 @@ import { isBlank } from "@lichens-innovation/ts-common";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
+import { isNegation } from "../utils/ast.utils.js";
 
 /** `isNot…` / `hasNo…` boolean names: a `!` in front of them reads as a double negation. habit-hooks-disable non-essential-comment */
 const NEGATIVE_NAME_PATTERN = /^(is|are|was|were|has|have|can|could|should|will|does|did)(Not|No)(?=[A-Z])/;
@@ -37,7 +38,7 @@ export interface Options {
   antonyms?: Record<string, string>;
 }
 
-type MessageId = "negatedNegativeName" | "negatedInequality" | "doubleNegativeName";
+type MessageId = "negatedNegativeName" | "negatedInequality" | "doubleNegativeName" | "negatedNegationAlias";
 
 type Context = Readonly<TSESLint.RuleContext<MessageId, [Options]>>;
 
@@ -129,12 +130,49 @@ const checkDeclaredName = ({ context, node, antonyms }: CheckDeclaredNameArgs): 
   });
 };
 
+const isBooleanCoercion = (node: TSESTree.Node): boolean => {
+  if (!isNegation(node)) return false;
+  if (isNegation(node.argument)) return true;
+  return !!node.parent && isNegation(node.parent);
+};
+
+const isNegationAliasDeclarator = (node: TSESTree.VariableDeclarator): boolean =>
+  node.parent.kind === "const" &&
+  node.id.type === "Identifier" &&
+  !!node.init &&
+  isNegation(node.init) &&
+  !isBooleanCoercion(node.init);
+
+const isNegatedRead = (reference: TSESLint.Scope.Reference): boolean => {
+  const parent = reference.identifier.parent;
+  return reference.isRead() && !!parent && isNegation(parent) && !isBooleanCoercion(parent);
+};
+
+interface CheckNegationAliasArgs {
+  context: Context;
+  node: TSESTree.VariableDeclarator;
+}
+
+const checkNegationAlias = ({ context, node }: CheckNegationAliasArgs): void => {
+  if (!isNegationAliasDeclarator(node)) return;
+
+  const [variable] = context.sourceCode.getDeclaredVariables(node);
+  variable?.references.filter(isNegatedRead).forEach((reference) => {
+    context.report({
+      node: reference.identifier.parent ?? reference.identifier,
+      messageId: "negatedNegationAlias",
+      data: { name: variable.name },
+    });
+  });
+};
+
 export default createRule<[Options], MessageId>({
   name: "no-double-negation",
   meta: {
     type: "suggestion",
     docs: {
-      description: "Disallow double negations such as `!isNotBlank(x)`, `!(a !== b)` or an `isNotDisabled` name",
+      description:
+        "Disallow double negations such as `!isNotBlank(x)`, `!(a !== b)`, an `isNotDisabled` name or `!x` where `const x = !y`",
     },
     schema: [
       {
@@ -151,6 +189,8 @@ export default createRule<[Options], MessageId>({
       negatedInequality: "Double negation `!(… {{operator}} …)` — use `{{equality}}` instead.",
       doubleNegativeName:
         "`{{name}}` is a double negation — name it positively (`{{positive}}`) and invert the logic where it is used.",
+      negatedNegationAlias:
+        "Double negation `!{{name}}` — `{{name}}` already holds a negation (`const {{name}} = !…`). Store the positive value instead and negate it where needed.",
     },
   },
   defaultOptions: [{}],
@@ -166,6 +206,10 @@ export default createRule<[Options], MessageId>({
         node: TSESTree.Node
       ) {
         checkDeclaredName({ context, node, antonyms });
+      },
+
+      VariableDeclarator(node) {
+        checkNegationAlias({ context, node });
       },
     };
   },

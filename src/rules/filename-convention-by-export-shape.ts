@@ -3,7 +3,7 @@ import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
 import { isInlineFunction } from "../utils/ast.utils.js";
-import { toPosixPath } from "../utils/file.utils.js";
+import { getFileBasename } from "../utils/file.utils.js";
 
 const GENERIC_BASENAMES = new Set(["utils", "types", "helpers", "constants", "config", "client", "index"]);
 
@@ -15,11 +15,10 @@ const KEBAB_SUFFIX_BY_NAME_SUFFIX = [
 
 const SOURCE_EXTENSION_PATTERN = /\.(tsx|ts|jsx|js)$/;
 
-const getFileName = (filename: string): string => toPosixPath(filename).split("/").pop() ?? filename;
+const getBasename = (filename: string): string => getFileBasename(filename).replace(SOURCE_EXTENSION_PATTERN, "");
 
-const getBasename = (filename: string): string => getFileName(filename).replace(SOURCE_EXTENSION_PATTERN, "");
-
-const getExtension = (filename: string): string => SOURCE_EXTENSION_PATTERN.exec(getFileName(filename))?.[0] ?? ".ts";
+const getExtension = (filename: string): string =>
+  SOURCE_EXTENSION_PATTERN.exec(getFileBasename(filename))?.[0] ?? ".ts";
 
 interface PrimaryExport {
   name: string;

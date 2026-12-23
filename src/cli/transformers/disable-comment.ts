@@ -24,10 +24,11 @@ const parseDirective = (line = ""): Directive | null => {
   return { nextLine: Boolean(match[1]), smells: new Set(smells) };
 };
 
-const covers = (directive: Directive | null, nextLine: boolean, smell: string): boolean =>
-  !isNullish(directive) &&
-  directive.nextLine === nextLine &&
-  (directive.smells.size === 0 || directive.smells.has(smell.toLowerCase()));
+const covers = (directive: Directive | null, nextLine: boolean, smell: string): boolean => {
+  if (isNullish(directive) || directive.nextLine !== nextLine) return false;
+  if (directive.smells.size === 0) return true;
+  return directive.smells.has(smell.toLowerCase());
+};
 
 const createLineReader = (cwd: string): ((file: string) => string[]) => {
   const cache = new Map<string, string[]>();

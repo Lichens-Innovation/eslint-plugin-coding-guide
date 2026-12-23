@@ -9,6 +9,7 @@ import noDoubleNegation from "./no-double-negation.js";
 import noExplicitUndefinedOptional from "./no-explicit-undefined-optional.js";
 import noExportedMutableState from "./no-exported-mutable-state.js";
 import noHelperInComponentFile from "./no-helper-in-component-file.js";
+import noHookInComponentFile from "./no-hook-in-component-file.js";
 import noHookReturningJsx from "./no-hook-returning-jsx.js";
 import noInlineArrayChainInJsx from "./no-inline-array-chain-in-jsx.js";
 import noInlineAwaitAccess from "./no-inline-await-access.js";
@@ -17,7 +18,9 @@ import noInlineGuardChainHandler from "./no-inline-guard-chain-handler.js";
 import noInlineObjectParamType from "./no-inline-object-param-type.js";
 import noInlineRenderFunction from "./no-inline-render-function.js";
 import noJsxInVariable from "./no-jsx-in-variable.js";
+import noMixedLogicalChain from "./no-mixed-logical-chain.js";
 import noMobxReaction from "./no-mobx-reaction.js";
+import noMultipleAwaitInExpression from "./no-multiple-await-in-expression.js";
 import noNestedTry from "./no-nested-try.js";
 import noNonHookUsePrefix from "./no-non-hook-use-prefix.js";
 import noRenderFnInUsecallback from "./no-render-fn-in-usecallback.js";
@@ -42,6 +45,7 @@ import preferStateUpdaterForm from "./prefer-state-updater-form.js";
 import requireAaaComments from "./require-aaa-comments.js";
 import requireEffectCleanup from "./require-effect-cleanup.js";
 import requireFallbackOnDeepChain from "./require-fallback-on-deep-chain.js";
+import requireFilenameDescribe from "./require-filename-describe.js";
 import requireNamedUnmountCleanup from "./require-named-unmount-cleanup.js";
 import requireNumericEnumInitializer from "./require-numeric-enum-initializer.js";
 import requireUsestateUserefGeneric from "./require-usestate-useref-generic.js";
@@ -59,6 +63,7 @@ export const rules = {
   "no-explicit-undefined-optional": noExplicitUndefinedOptional,
   "no-exported-mutable-state": noExportedMutableState,
   "no-helper-in-component-file": noHelperInComponentFile,
+  "no-hook-in-component-file": noHookInComponentFile,
   "no-hook-returning-jsx": noHookReturningJsx,
   "no-inline-array-chain-in-jsx": noInlineArrayChainInJsx,
   "no-inline-await-access": noInlineAwaitAccess,
@@ -67,7 +72,9 @@ export const rules = {
   "no-inline-object-param-type": noInlineObjectParamType,
   "no-inline-render-function": noInlineRenderFunction,
   "no-jsx-in-variable": noJsxInVariable,
+  "no-mixed-logical-chain": noMixedLogicalChain,
   "no-mobx-reaction": noMobxReaction,
+  "no-multiple-await-in-expression": noMultipleAwaitInExpression,
   "no-nested-try": noNestedTry,
   "no-non-hook-use-prefix": noNonHookUsePrefix,
   "no-render-fn-in-usecallback": noRenderFnInUsecallback,
@@ -92,6 +99,7 @@ export const rules = {
   "require-aaa-comments": requireAaaComments,
   "require-effect-cleanup": requireEffectCleanup,
   "require-fallback-on-deep-chain": requireFallbackOnDeepChain,
+  "require-filename-describe": requireFilenameDescribe,
   "require-named-unmount-cleanup": requireNamedUnmountCleanup,
   "require-numeric-enum-initializer": requireNumericEnumInitializer,
   "require-usestate-useref-generic": requireUsestateUserefGeneric,

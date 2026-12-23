@@ -101,7 +101,7 @@ const isPresentFile = (cwd: string, file: string): boolean => {
 export const resolveScope = (mode: ScopeMode, config: LoadedConfig): Scope => {
   const unsnoozed = unsnoozedKeys(mode, config).filter((file) => isPresentFile(config.cwd, file));
   const selected = [...selectedFiles(mode, config), ...unsnoozed];
-  const touched = [...new Set(selected)].filter((file) => isPresentFile(config.cwd, file)).sort();
+  const touched = [...new Set(selected)].filter((file) => isPresentFile(config.cwd, file)).toSorted();
   const files = touched.filter((file) => matchesFileGlobs(file, config.files));
   const notices = [
     ...(mode.kind === "staged" ? partiallyStagedNotices(config.cwd, files) : []),

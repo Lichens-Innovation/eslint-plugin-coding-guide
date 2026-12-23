@@ -66,7 +66,28 @@ How to add `@lichens-innovation/eslint-plugin-coding-guide` (ESLint rules + `cod
 
 6. Add a `knip.json` if the project has generated files, CLI-only dependencies or binaries knip can't resolve (see [mitigation](#2-mitigate-the-first-run-impact)).
 
-7. Measure the baseline before fixing anything:
+7. Optionally enable the coached third-party rules. Each one ships a dedicated guide and is `enforced` by default (requires `bun add -d eslint-plugin-sonarjs eslint-plugin-unicorn`; `no-selector-parameter` and `no-ignored-return` need type information via `parserOptions.projectService`):
+
+   ```js
+   import sonarjs from "eslint-plugin-sonarjs";
+   import unicorn from "eslint-plugin-unicorn";
+
+   // inside the config object that sets your rules
+   plugins: { sonarjs, unicorn },
+   rules: {
+     "unicorn/no-abusive-eslint-disable": "error",
+     "unicorn/no-array-sort": "error",
+     "sonarjs/no-skipped-tests": "error",
+     "sonarjs/no-exclusive-tests": "error",
+     "sonarjs/assertions-in-tests": "error",
+     "sonarjs/no-hardcoded-secrets": "error",
+     "sonarjs/no-selector-parameter": "error",
+     "sonarjs/no-ignored-return": "error",
+     "sonarjs/no-dead-store": "error",
+   },
+   ```
+
+8. Measure the baseline before fixing anything:
 
    ```bash
    bunx coding-guide check                 # human-readable, grouped by smell

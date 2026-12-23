@@ -8,8 +8,10 @@ interface IsGuardedByTryArgs {
   current: TSESTree.Node;
 }
 
-const isGuardedByTry = ({ previous, current }: IsGuardedByTryArgs): boolean =>
-  current.type === "TryStatement" && (previous === current.block || previous === current.handler);
+const isGuardedByTry = ({ previous, current }: IsGuardedByTryArgs): boolean => {
+  if (current.type !== "TryStatement") return false;
+  return previous === current.block || previous === current.handler;
+};
 
 // Stops at the nearest function boundary: a try inside a callback runs in its own execution context. habit-hooks-disable non-essential-comment
 const isNestedInTry = (node: TSESTree.TryStatement): boolean => {

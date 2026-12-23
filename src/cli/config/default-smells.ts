@@ -45,6 +45,15 @@ const ENFORCED_RULES_WITH_GUIDE: Record<string, string> = {
   "no-eval": "no-eval",
   "no-new-func": "no-eval",
   "unicorn/filename-case": "filename-case",
+  "unicorn/no-abusive-eslint-disable": "no-abusive-eslint-disable",
+  "unicorn/no-array-sort": "no-array-sort",
+  "sonarjs/no-skipped-tests": "no-skipped-tests",
+  "sonarjs/no-exclusive-tests": "no-skipped-tests",
+  "sonarjs/assertions-in-tests": "assertions-in-tests",
+  "sonarjs/no-hardcoded-secrets": "no-hardcoded-secrets",
+  "sonarjs/no-selector-parameter": "no-selector-parameter",
+  "sonarjs/no-ignored-return": "no-ignored-return",
+  "sonarjs/no-dead-store": "no-dead-store",
 };
 
 const CODING_GUIDE_ENFORCED_RULES = [
@@ -71,6 +80,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-non-hook-use-prefix",
   "one-component-per-tsx-file",
   "no-helper-in-component-file",
+  "no-hook-in-component-file",
   "no-inline-curried-handler",
   "no-inline-guard-chain-handler",
   "prefer-reactnode-over-jsxelement-union",
@@ -89,12 +99,15 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-bind-this",
   "no-double-negation",
   "no-inline-await-access",
+  "no-mixed-logical-chain",
   "no-mobx-reaction",
+  "no-multiple-await-in-expression",
   "prefer-antd-flex",
   "prefer-blank-helpers",
   "prefer-each-table",
   "prefer-get-error-message",
   "require-aaa-comments",
+  "require-filename-describe",
 ];
 
 const catalogueSmells = Object.entries(CATALOGUE_SEVERITY).map(([smell, severity]) => [smell, { severity }]);

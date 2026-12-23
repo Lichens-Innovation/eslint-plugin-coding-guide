@@ -2,25 +2,13 @@ import { isBlank } from "@lichens-innovation/ts-common";
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
-import { getChildNodes, getDeclaratorName, isFunctionNode, isJsxNode, type FunctionLike } from "../utils/ast.utils.js";
-import { isHookName } from "../utils/react.utils.js";
+import { getDeclaratorName, type FunctionLike } from "../utils/ast.utils.js";
+import { functionReturnsJsx, isHookName } from "../utils/react.utils.js";
 
 interface CheckFunctionArgs {
   node: FunctionLike;
   name?: string;
 }
-
-const containsJsxReturn = (node: TSESTree.Node): boolean => {
-  if (node.type === "ReturnStatement" && isJsxNode(node.argument)) return true;
-
-  return getChildNodes(node).some((child) => !isFunctionNode(child) && containsJsxReturn(child));
-};
-
-const returnsJsxDirectly = (functionNode: FunctionLike): boolean => {
-  if (isJsxNode(functionNode.body)) return true;
-
-  return containsJsxReturn(functionNode.body);
-};
 
 export default createRule({
   name: "no-hook-returning-jsx",
@@ -38,7 +26,7 @@ export default createRule({
   create(context) {
     const checkFunction = ({ node, name }: CheckFunctionArgs): void => {
       if (isBlank(name) || !isHookName(name)) return;
-      if (!returnsJsxDirectly(node)) return;
+      if (!functionReturnsJsx(node)) return;
 
       context.report({ node, messageId: "hookReturnsJsx", data: { name } });
     };

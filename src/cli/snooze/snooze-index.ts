@@ -36,6 +36,6 @@ export const saveSnoozeIndex = (config: LoadedConfig, keys: string[]): void => {
   const path = indexPath(config);
   mkdirSync(dirname(path), { recursive: true });
   const temporaryPath = `${path}.${process.pid}.tmp`;
-  writeFileSync(temporaryPath, `${JSON.stringify([...new Set(keys)].sort(), null, 2)}\n`);
+  writeFileSync(temporaryPath, `${JSON.stringify([...new Set(keys)].toSorted(), null, 2)}\n`);
   renameSync(temporaryPath, path);
 };

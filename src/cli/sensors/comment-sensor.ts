@@ -37,7 +37,7 @@ const commentRanges = (ts: Ts, source: TypeScript.SourceFile): TypeScript.Commen
   };
   visit(source);
   collect(source.endOfFileToken.getFullStart());
-  return [...byPosition.values()].sort((one, other) => one.pos - other.pos);
+  return [...byPosition.values()].toSorted((one, other) => one.pos - other.pos);
 };
 
 const startsItsLine = (text: string, position: number): boolean => {
