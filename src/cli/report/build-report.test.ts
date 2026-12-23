@@ -78,6 +78,30 @@ describe("build-report", () => {
       expect(text).not.toContain("{%");
     });
 
+    it.each`
+      smell                                  | guideExcerpt
+      ${"sonarjs/no-skipped-tests"}          | ${"turns a red test into a silent one"}
+      ${"sonarjs/no-exclusive-tests"}        | ${"turns a red test into a silent one"}
+      ${"sonarjs/assertions-in-tests"}       | ${"A test with no assertion cannot fail"}
+      ${"sonarjs/no-hardcoded-secrets"}      | ${"A secret written in source"}
+      ${"sonarjs/no-selector-parameter"}     | ${"A boolean parameter that picks"}
+      ${"sonarjs/no-ignored-return"}         | ${"dropping its result does nothing"}
+      ${"sonarjs/no-dead-store"}             | ${"A dead store is a value"}
+      ${"unicorn/no-array-sort"}             | ${"sorts **in place**"}
+      ${"unicorn/no-abusive-eslint-disable"} | ${"switches off _every_ rule"}
+    `("enforces $smell and renders its dedicated guide", ({ smell, guideExcerpt }) => {
+      // arrange
+      const report = buildReport([finding(smell)], config);
+
+      // act
+      const text = renderReportText(report, config);
+
+      // assert
+      expect(report.exitCode).toBe(1);
+      expect(text).toContain(guideExcerpt);
+      expect(text).not.toContain("General guidance");
+    });
+
     it("prefers a project guide override", () => {
       // arrange
       project.write(".coding-guide/guides/oversized-file.md", "Project-specific advice.");

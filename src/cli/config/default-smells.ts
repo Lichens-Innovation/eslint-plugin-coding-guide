@@ -45,6 +45,15 @@ const ENFORCED_RULES_WITH_GUIDE: Record<string, string> = {
   "no-eval": "no-eval",
   "no-new-func": "no-eval",
   "unicorn/filename-case": "filename-case",
+  "unicorn/no-abusive-eslint-disable": "no-abusive-eslint-disable",
+  "unicorn/no-array-sort": "no-array-sort",
+  "sonarjs/no-skipped-tests": "no-skipped-tests",
+  "sonarjs/no-exclusive-tests": "no-skipped-tests",
+  "sonarjs/assertions-in-tests": "assertions-in-tests",
+  "sonarjs/no-hardcoded-secrets": "no-hardcoded-secrets",
+  "sonarjs/no-selector-parameter": "no-selector-parameter",
+  "sonarjs/no-ignored-return": "no-ignored-return",
+  "sonarjs/no-dead-store": "no-dead-store",
 };
 
 const CODING_GUIDE_ENFORCED_RULES = [

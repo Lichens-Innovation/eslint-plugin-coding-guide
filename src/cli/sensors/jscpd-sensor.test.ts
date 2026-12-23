@@ -37,7 +37,7 @@ describe("jscpd-sensor", () => {
       });
 
       // assert
-      expect(findings.flatMap((finding) => finding.issues.map((issue) => issue.key)).sort()).toEqual([
+      expect(findings.flatMap((finding) => finding.issues.map((issue) => issue.key)).toSorted()).toEqual([
         "src/feature/first.ts",
         "src/feature/second.ts",
       ]);
@@ -60,7 +60,7 @@ describe("jscpd-sensor", () => {
     describe("component files (.tsx)", () => {
       const reportedKeys = async (sensors: object): Promise<string[]> => {
         const { findings } = await collectFindings({ config: project.config({ sensors }), mode: { kind: "all" } });
-        return findings.flatMap((finding) => finding.issues.map((issue) => issue.key)).sort();
+        return findings.flatMap((finding) => finding.issues.map((issue) => issue.key)).toSorted();
       };
 
       beforeEach(() => {

@@ -24,5 +24,5 @@ export const groupBySmell = (reports: SensorReport[]): Finding[] => {
     finding.issues.push(issue);
     bySmell.set(smell, finding);
   });
-  return [...bySmell.values()].sort((one, other) => one.smell.localeCompare(other.smell));
+  return [...bySmell.values()].toSorted((one, other) => one.smell.localeCompare(other.smell));
 };

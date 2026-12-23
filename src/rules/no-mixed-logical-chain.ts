@@ -48,7 +48,7 @@ const summarizeChain = (node: TSESTree.Node): ChainSummary => {
 };
 
 const formatOperators = (operators: Set<string>): string => {
-  const quoted = [...operators].sort().map((operator) => `\`${operator}\``);
+  const quoted = [...operators].toSorted().map((operator) => `\`${operator}\``);
   const last = quoted.pop();
   return `${quoted.join(", ")} and ${last}`;
 };
