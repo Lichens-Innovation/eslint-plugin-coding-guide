@@ -40,8 +40,10 @@ interface CollectFromExportDefaultArgs {
 // Label of an anonymous default export: it has no name to check, its JSX return is enough. habit-hooks-disable non-essential-comment
 const DEFAULT_EXPORT_NAME = "default export";
 
-const isComponentName = (name: string): boolean =>
-  name === DEFAULT_EXPORT_NAME || (/^[A-Z]/.test(name) && !isHookName(name));
+const isComponentName = (name: string): boolean => {
+  if (name === DEFAULT_EXPORT_NAME) return true;
+  return /^[A-Z]/.test(name) && !isHookName(name);
+};
 
 const tryAddComponent = ({ found, node, name }: TryAddComponentArgs): void => {
   if (isBlank(name) || !isComponentName(name)) return;

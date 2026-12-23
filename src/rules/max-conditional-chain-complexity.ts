@@ -46,18 +46,20 @@ const isNestedInLogicalChain = (node: TSESTree.LogicalExpression): boolean => {
 const isArithmetic = (node: TSESTree.Node): boolean =>
   node.type === "BinaryExpression" && ARITHMETIC_OPERATORS.has(node.operator);
 
-const isComparisonOnArithmetic = (node: TSESTree.Node): boolean =>
-  node.type === "BinaryExpression" &&
-  COMPARISON_OPERATORS.has(node.operator) &&
-  (isArithmetic(unwrapOperand(node.left)) || isArithmetic(unwrapOperand(node.right)));
+const isComparisonOnArithmetic = (node: TSESTree.Node): boolean => {
+  if (node.type !== "BinaryExpression" || !COMPARISON_OPERATORS.has(node.operator)) return false;
+  return isArithmetic(unwrapOperand(node.left)) || isArithmetic(unwrapOperand(node.right));
+};
 
 const isAnchorOperand = (operand: TSESTree.Node): boolean => {
   const node = unwrapOperand(operand);
   return isArithmetic(node) || isComparisonOnArithmetic(node) || node.type === "ConditionalExpression";
 };
 
-const isCallWithArguments = (node: TSESTree.Node): boolean =>
-  (node.type === "CallExpression" || node.type === "NewExpression") && node.arguments.length > 0;
+const isCallWithArguments = (node: TSESTree.Node): boolean => {
+  if (node.type !== "CallExpression" && node.type !== "NewExpression") return false;
+  return node.arguments.length > 0;
+};
 
 const isComputedOperand = (operand: TSESTree.Node): boolean =>
   isAnchorOperand(operand) || isCallWithArguments(unwrapOperand(operand));

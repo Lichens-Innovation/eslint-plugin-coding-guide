@@ -18,6 +18,7 @@ import noInlineGuardChainHandler from "./no-inline-guard-chain-handler.js";
 import noInlineObjectParamType from "./no-inline-object-param-type.js";
 import noInlineRenderFunction from "./no-inline-render-function.js";
 import noJsxInVariable from "./no-jsx-in-variable.js";
+import noMixedLogicalChain from "./no-mixed-logical-chain.js";
 import noMobxReaction from "./no-mobx-reaction.js";
 import noMultipleAwaitInExpression from "./no-multiple-await-in-expression.js";
 import noNestedTry from "./no-nested-try.js";
@@ -70,6 +71,7 @@ export const rules = {
   "no-inline-object-param-type": noInlineObjectParamType,
   "no-inline-render-function": noInlineRenderFunction,
   "no-jsx-in-variable": noJsxInVariable,
+  "no-mixed-logical-chain": noMixedLogicalChain,
   "no-mobx-reaction": noMobxReaction,
   "no-multiple-await-in-expression": noMultipleAwaitInExpression,
   "no-nested-try": noNestedTry,

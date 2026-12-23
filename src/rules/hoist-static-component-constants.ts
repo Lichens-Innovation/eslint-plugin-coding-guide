@@ -1,4 +1,4 @@
-import { isNotBlank } from "@lichens-innovation/ts-common";
+import { isBlank } from "@lichens-innovation/ts-common";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
@@ -50,9 +50,10 @@ const referencesLocalBinding = ({ node, functionScope, sourceCode }: ReferencesL
   return getChildNodes(node).some((child) => referencesLocalBinding({ node: child, functionScope, sourceCode }));
 };
 
-const isNonEmptyLiteral = (node: LiteralCollection): boolean =>
-  (node.type === "ArrayExpression" && node.elements.length > 0) ||
-  (node.type === "ObjectExpression" && node.properties.length > 0);
+const isNonEmptyLiteral = (node: LiteralCollection): boolean => {
+  if (node.type === "ArrayExpression") return node.elements.length > 0;
+  return node.properties.length > 0;
+};
 
 const getComponentOrHookName = (scope: TSESLint.Scope.Scope): string | undefined => {
   const block = scope.block;
@@ -63,7 +64,10 @@ const getComponentOrHookName = (scope: TSESLint.Scope.Scope): string | undefined
   return undefined;
 };
 
-const isComponentOrHookName = (name?: string): boolean => isNotBlank(name) && (/^[A-Z]/.test(name) || isHookName(name));
+const isComponentOrHookName = (name?: string): boolean => {
+  if (isBlank(name)) return false;
+  return /^[A-Z]/.test(name) || isHookName(name);
+};
 
 export default createRule({
   name: "hoist-static-component-constants",

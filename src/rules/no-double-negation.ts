@@ -130,8 +130,11 @@ const checkDeclaredName = ({ context, node, antonyms }: CheckDeclaredNameArgs): 
   });
 };
 
-const isBooleanCoercion = (node: TSESTree.Node): boolean =>
-  isNegation(node) && (isNegation(node.argument) || (!!node.parent && isNegation(node.parent)));
+const isBooleanCoercion = (node: TSESTree.Node): boolean => {
+  if (!isNegation(node)) return false;
+  if (isNegation(node.argument)) return true;
+  return !!node.parent && isNegation(node.parent);
+};
 
 const isNegationAliasDeclarator = (node: TSESTree.VariableDeclarator): boolean =>
   node.parent.kind === "const" &&

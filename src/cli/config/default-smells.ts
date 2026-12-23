@@ -90,6 +90,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-bind-this",
   "no-double-negation",
   "no-inline-await-access",
+  "no-mixed-logical-chain",
   "no-mobx-reaction",
   "no-multiple-await-in-expression",
   "prefer-antd-flex",

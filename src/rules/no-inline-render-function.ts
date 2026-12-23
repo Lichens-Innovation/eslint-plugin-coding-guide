@@ -66,8 +66,11 @@ const isInsideJsx = (node: TSESTree.Node): boolean => {
 const isCallCallee = (node: TSESTree.Identifier): boolean =>
   node.parent.type === "CallExpression" && node.parent.callee === node;
 
-const isBindingIdentifier = (node: TSESTree.Identifier): boolean =>
-  (node.parent.type === "VariableDeclarator" || node.parent.type === "FunctionDeclaration") && node.parent.id === node;
+const isBindingIdentifier = (node: TSESTree.Identifier): boolean => {
+  const { parent } = node;
+  if (parent.type !== "VariableDeclarator" && parent.type !== "FunctionDeclaration") return false;
+  return parent.id === node;
+};
 
 const suggestedName = (name: string): string => {
   const suffix = name.slice("render".length);

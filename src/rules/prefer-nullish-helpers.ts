@@ -34,7 +34,8 @@ interface NullishComparison {
 }
 
 const getNullishComparison = (node: TSESTree.Node): NullishComparison | undefined => {
-  if (node.type !== "BinaryExpression" || (node.operator !== "===" && node.operator !== "!==")) return undefined;
+  if (node.type !== "BinaryExpression") return undefined;
+  if (node.operator !== "===" && node.operator !== "!==") return undefined;
   const { left, right } = node;
   if (isNullOrUndefined(right) && !isNullOrUndefined(left)) return { node, subject: left, literal: right };
   if (isNullOrUndefined(left) && !isNullOrUndefined(right)) return { node, subject: right, literal: left };

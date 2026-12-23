@@ -49,9 +49,8 @@ const getMethodName = (method: TSESTree.MethodDefinition | TSESTree.Property): s
 const getFunctionName = (node: FunctionLike): string => {
   const parent = node.parent;
   if (node.type === "ArrowFunctionExpression") return "Arrow function";
-  if (parent?.type === "MethodDefinition" || (parent?.type === "Property" && parent.method)) {
-    return getMethodName(parent);
-  }
+  if (parent?.type === "MethodDefinition") return getMethodName(parent);
+  if (parent?.type === "Property" && parent.method) return getMethodName(parent);
   if (node.type === "FunctionDeclaration" && node.id?.name) return `Function '${node.id.name}'`;
   if (parent?.type === "VariableDeclarator" && parent.id.type === "Identifier") {
     return `Function '${parent.id.name}'`;

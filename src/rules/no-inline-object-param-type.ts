@@ -53,9 +53,11 @@ const CALL_TYPES = new Set<string>([AST_NODE_TYPES.CallExpression, AST_NODE_TYPE
 
 type AnchorMessageId = "extractReturnInterface" | "extractTypeArgInterface" | "extractVariableInterface";
 
-const isTypeWrapper = (node: TSESTree.Node): boolean =>
-  TYPE_WRAPPERS.has(node.type) ||
-  (node.type === AST_NODE_TYPES.TSTypeParameterInstantiation && node.parent.type === AST_NODE_TYPES.TSTypeReference);
+const isTypeWrapper = (node: TSESTree.Node): boolean => {
+  if (TYPE_WRAPPERS.has(node.type)) return true;
+  if (node.type !== AST_NODE_TYPES.TSTypeParameterInstantiation) return false;
+  return node.parent.type === AST_NODE_TYPES.TSTypeReference;
+};
 
 const getTypeAnchor = (node: TSESTree.Node): TSESTree.Node | undefined => {
   let current = node.parent;

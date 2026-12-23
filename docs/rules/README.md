@@ -24,6 +24,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`no-inline-object-param-type`](no-inline-object-param-type.md)                       | Disallow inline object type literals on params, return types, variables, call type args and nested members             |
 | [`no-inline-render-function`](no-inline-render-function.md)                           | Disallow local render* helpers that return JSX, and using them from JSX                                                |
 | [`no-jsx-in-variable`](no-jsx-in-variable.md)                                         | Disallow storing a JSX element/fragment in a variable                                                                  |
+| [`no-mixed-logical-chain`](no-mixed-logical-chain.md)                                 | Disallow expressions mixing `&&`, `\|\|` and `??` — name each condition or use early returns                           |
 | [`no-mobx-reaction`](no-mobx-reaction.md)                                             | Disallow MobX `reaction` — implicit side effects are hard to debug and trace                                           |
 | [`no-multiple-await-in-expression`](no-multiple-await-in-expression.md)               | Disallow more than one `await` in a single expression, as in `(await a()) ?? (await b())`                              |
 | [`no-nested-try`](no-nested-try.md)                                                   | Disallow nesting a try statement inside another try block or catch handler                                             |
