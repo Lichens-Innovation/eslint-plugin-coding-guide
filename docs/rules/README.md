@@ -25,6 +25,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`no-inline-render-function`](no-inline-render-function.md)                           | Disallow local render* helpers that return JSX, and using them from JSX                                                |
 | [`no-jsx-in-variable`](no-jsx-in-variable.md)                                         | Disallow storing a JSX element/fragment in a variable                                                                  |
 | [`no-mobx-reaction`](no-mobx-reaction.md)                                             | Disallow MobX `reaction` — implicit side effects are hard to debug and trace                                           |
+| [`no-multiple-await-in-expression`](no-multiple-await-in-expression.md)               | Disallow more than one `await` in a single expression, as in `(await a()) ?? (await b())`                              |
 | [`no-nested-try`](no-nested-try.md)                                                   | Disallow nesting a try statement inside another try block or catch handler                                             |
 | [`no-non-hook-use-prefix`](no-non-hook-use-prefix.md)                                 | Disallow a use* named function whose body calls no hook                                                                |
 | [`no-render-fn-in-usecallback`](no-render-fn-in-usecallback.md)                       | Disallow useCallback wrapping a JSX-returning or render*-named function                                                |

@@ -91,6 +91,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "no-double-negation",
   "no-inline-await-access",
   "no-mobx-reaction",
+  "no-multiple-await-in-expression",
   "prefer-antd-flex",
   "prefer-blank-helpers",
   "prefer-each-table",
