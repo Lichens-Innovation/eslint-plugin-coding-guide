@@ -1,3 +1,9 @@
+# [2.9.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.8.0...v2.9.0) (2026-12-23)
+
+### Features
+
+* add 4 rules, coach 8 sonarjs/unicorn rules, tighten component detection ([#34](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/34)) ([b2ed799](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/b2ed799052388338b6a7eef25291b4990ce2bd66))
+
 # [2.8.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.7.0...v2.8.0) (2026-12-13)
 
 ### Features
