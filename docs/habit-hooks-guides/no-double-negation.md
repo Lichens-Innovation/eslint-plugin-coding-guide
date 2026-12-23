@@ -5,13 +5,15 @@
 - `!` on a negatively named identifier, member or call: `is|are|was|were|has|have|can|could|should|will|does|did` + `Not`/`No` + capital letter (`!isNotReady()`, `!user.hasNoPermissions`, `!canNotEdit`).
 - `!` on an inequality: `!(a !== b)`, `!(a != b)`.
 - A declared variable, function, class member or interface member named `isNot<NegativeWord>…` (`isNotDisabled`, `isNotInvalidEmail`), using the `antonyms` option (merged with defaults like `Disabled`→`Enabled`, `Hidden`→`Visible`, `Invalid`→`Valid`).
-- Not reported: `!!value`, `!isBlank(x)`, `isNotEmpty` (no antonym), object-literal keys. No autofix.
+- `!` on a `const` whose initializer is itself a `!` negation: `const isQuickOnly = !isFullScanDue();` then `if (!isQuickOnly)` — each negated read is reported, the declaration is not.
+- Not reported: `!!value`, `!isBlank(x)`, `isNotEmpty` (no antonym), object-literal keys, `let` aliases, `const x = !!y` coercions, and plain (non-negated) reads of a negation alias. No autofix.
 
 **Fix**:
 
 1. Negated negative name: use the positive counterpart (`!isNotBlank(x)` → `isBlank(x)`, `!user.hasNoPermissions` → `user.hasPermissions`); if none exists, invert the condition and swap the `if`/`else` branches.
 2. Negated inequality: use the equality operator (`!(a !== b)` → `a === b`).
 3. Double-negative declaration: rename to the positive form (`isNotDisabled` → `isEnabled`), invert its value, and update every usage.
+4. Negated negation alias: store the positive value instead (`const isFullScan = isFullScanDue();`), use it directly where the alias was negated (`if (isFullScan)`), and negate it only where the negative is really needed (`scan({ isQuickOnly: !isFullScan })`).
 
 **AVOID**: renaming to a synonym that keeps the negation (`isNotDisabled` → `isNotOff`), or wrapping in a helper like `const isReady = () => !isNotReady()` — the double flip is still there, just moved.
 

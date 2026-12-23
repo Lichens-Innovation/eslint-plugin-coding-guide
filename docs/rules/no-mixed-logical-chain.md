@@ -1,8 +1,10 @@
 # coding-guide/no-mixed-logical-chain
 
-Disallows expressions that mix `&&`, `||` and `??` (parenthesized groups, `!(...)` negations and `as`/`!`/`satisfies` wrappers included). A mixed chain forces the reader to evaluate boolean algebra in their head; naming each condition or branching with early returns makes every decision explicit.
+Disallows expressions that mix `&&`, `||` and `??`. A mixed chain forces the reader to evaluate boolean algebra in their head; naming each condition or branching with early returns makes every decision explicit.
 
-Each outermost chain is reported once. A ternary or a call argument starts a new chain. Pure chains (`a && b && c`, `a || b || c`, `a ?? b ?? c`) are never reported.
+The chain is followed through parenthesized groups, `!(...)` negations, `await` and `as`/`!`/`satisfies` wrappers: `a && !(b || c)` and `a && (await (b || c))` are one mixed chain. Anything else starts a new chain checked on its own — a ternary, a call argument (`a && check(b || c)` is fine), an object/array literal, a nested function. Each outermost chain is reported once. Pure chains (`a && b && c`, `a || b || c`, `a ?? b ?? c`) are never reported.
+
+Related: [`max-conditional-chain-complexity`](max-conditional-chain-complexity.md) limits _computed_ operands (arithmetic, ternaries, calls with arguments) in any `||`/`&&`/`??` chain, mixed or not; this rule limits _operator mixes_ whatever the operands. A chain can trip both.
 
 ## ❌ Incorrect
 
@@ -35,4 +37,4 @@ export const filterCameraEvents = (events: CameraEvent[], { filterText, type }: 
 
 ## Options
 
-- `{ maxOperands: number }` — the maximum number of conditions a mixed chain may have. Defaults to `2`, so every mix is reported (a mix always has at least 3 conditions). Set it to `3` to tolerate `a && (b || c)`.
+- `{ maxOperands: number }` — the maximum number of conditions (operands that are not themselves logical expressions) a mixed chain may have. Minimum `2`. Defaults to `2`, so every mix is reported (a mix always has at least 3 conditions). Raising it is meant for gradual adoption: `3` tolerates `a && (b || c)` while still reporting `(a || b) && (c || d)`. Pure chains are never reported, whatever the value.

@@ -17,6 +17,7 @@ interface ChainSummary {
 const unwrapOperand = (node: TSESTree.Node): TSESTree.Node => {
   const unwrapped = unwrapTypeExpression(node);
   if (unwrapped.type === "UnaryExpression" && unwrapped.operator === "!") return unwrapOperand(unwrapped.argument);
+  if (unwrapped.type === "AwaitExpression") return unwrapOperand(unwrapped.argument);
   return unwrapped;
 };
 
@@ -33,17 +34,17 @@ const isNestedInLogicalChain = (node: TSESTree.LogicalExpression): boolean => {
   return isLogicalExpression(parent);
 };
 
-const summarizeChain = (node: TSESTree.Node, summary: ChainSummary): ChainSummary => {
+const summarizeChain = (node: TSESTree.Node): ChainSummary => {
   const operand = unwrapOperand(node);
-  if (!isLogicalExpression(operand)) {
-    summary.count += 1;
-    return summary;
-  }
+  if (!isLogicalExpression(operand)) return { operators: new Set(), count: 1 };
 
-  summary.operators.add(operand.operator);
-  summarizeChain(operand.left, summary);
-  summarizeChain(operand.right, summary);
-  return summary;
+  const left = summarizeChain(operand.left);
+  const right = summarizeChain(operand.right);
+
+  return {
+    operators: new Set([operand.operator, ...left.operators, ...right.operators]),
+    count: left.count + right.count,
+  };
 };
 
 const formatOperators = (operators: Set<string>): string => {
@@ -81,7 +82,7 @@ export default createRule<[Options], "mixedLogicalChain">({
       LogicalExpression(node) {
         if (isNestedInLogicalChain(node)) return;
 
-        const { operators, count } = summarizeChain(node, { operators: new Set(), count: 0 });
+        const { operators, count } = summarizeChain(node);
         if (operators.size < 2 || count <= maxOperands) return;
 
         context.report({

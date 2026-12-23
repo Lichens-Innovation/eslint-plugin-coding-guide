@@ -13,6 +13,7 @@ describe("no-mixed-logical-chain", () => {
       { name: "pure ?? chain", code: "const value = a ?? b ?? c;" },
       { name: "ternary separates the chains", code: "const value = a && b ? x : y || z;" },
       { name: "chain inside a call argument is its own tree", code: "const ok = a && check(b || c);" },
+      { name: "chain inside an awaited call argument is its own tree", code: "const ok = a && (await check(b || c));" },
       {
         name: "early returns instead of a mixed chain",
         code: `
@@ -79,6 +80,11 @@ describe("no-mixed-logical-chain", () => {
         code: "const filtered = events.filter((event) => (!type || event.type === type) && (!needle || match(event)));",
         options: [{ maxOperands: 3 }],
         errors: [{ messageId: "mixedLogicalChain", data: { operators: AND_OR, count: 4 } }],
+      },
+      {
+        name: "awaited group",
+        code: "const ok = a && (await (b || c));",
+        errors: [{ messageId: "mixedLogicalChain", data: { operators: AND_OR, count: 3 } }],
       },
       {
         name: "if condition",

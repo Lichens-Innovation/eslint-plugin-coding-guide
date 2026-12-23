@@ -29,6 +29,18 @@ describe("no-hook-in-component-file", () => {
     ],
     invalid: [
       {
+        name: "component returning a ternary of JSX",
+        code: "const useItems = () => useState([]);\nexport const List = ({ isLoading }: Props) => (isLoading ? <Spinner /> : <ul />);",
+        filename: "list.tsx",
+        errors: [{ messageId: "moveHook", data: { name: "useItems", hookFile: "use-items.ts" } }],
+      },
+      {
+        name: "component returning JSX from a nested branch",
+        code: "const useItems = () => useState([]);\nexport function List({ items }: Props) { if (items.length > 0) { return <ul />; } return null; }",
+        filename: "list.tsx",
+        errors: [{ messageId: "moveHook", data: { name: "useItems", hookFile: "use-items.ts" } }],
+      },
+      {
         code: "const useWidgetState = () => useState(0);\nexport const Widget = () => { const [count] = useWidgetState(); return <div>{count}</div>; };",
         filename: "src/features/widget.tsx",
         errors: [{ messageId: "moveHook", data: { name: "useWidgetState", hookFile: "use-widget-state.ts" } }],

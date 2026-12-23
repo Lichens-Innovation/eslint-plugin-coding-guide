@@ -1,21 +1,15 @@
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
-import {
-  collectModuleLevelFunctions,
-  getFileBasename,
-  isComponent,
-  isPascalCase,
-  type NamedFunction,
-} from "../utils/component-file.utils.js";
-import { isTestFile, isTsxFile } from "../utils/file.utils.js";
-import { functionReturnsJsx, isHookName } from "../utils/react.utils.js";
+import { collectModuleLevelFunctions, isComponent, type NamedFunction } from "../utils/component-file.utils.js";
+import { getFileBasename, isTestFile, isTsxFile } from "../utils/file.utils.js";
+import { functionReturnsJsx, isHookName, startsWithUppercase } from "../utils/react.utils.js";
 
 // Style factories (createStyles) are component styling, not helper logic; impure helpers still move out. habit-hooks-disable non-essential-comment
 const STYLE_FACTORY_NAME_RE = /Styles$/;
 
 const isHelper = ({ name, fn }: NamedFunction): boolean =>
-  !isPascalCase(name) && !isHookName(name) && !STYLE_FACTORY_NAME_RE.test(name) && !functionReturnsJsx(fn);
+  !startsWithUppercase(name) && !isHookName(name) && !STYLE_FACTORY_NAME_RE.test(name) && !functionReturnsJsx(fn);
 
 const toUtilsFilename = (filename: string): string => getFileBasename(filename).replace(/\.tsx$/, ".utils.ts");
 

@@ -2,7 +2,7 @@ import { isBlank } from "@lichens-innovation/ts-common";
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { isInlineFunction, type FunctionLike } from "./ast.utils.js";
-import { functionReturnsJsx, unwrapComponentFunction } from "./react.utils.js";
+import { functionReturnsJsx, startsWithUppercase, unwrapComponentFunction } from "./react.utils.js";
 
 export interface NamedFunction {
   name: string;
@@ -10,9 +10,8 @@ export interface NamedFunction {
   fn: FunctionLike;
 }
 
-export const isPascalCase = (name: string): boolean => /^[A-Z]/.test(name);
-
-export const isComponent = ({ name, fn }: NamedFunction): boolean => isPascalCase(name) && functionReturnsJsx(fn);
+export const isComponent = ({ name, fn }: NamedFunction): boolean =>
+  startsWithUppercase(name) && functionReturnsJsx(fn);
 
 const fromVariableDeclaration = (declaration: TSESTree.VariableDeclaration): NamedFunction[] =>
   declaration.declarations.flatMap((declarator) => {
@@ -42,5 +41,3 @@ const unwrapExport = (statement: TSESTree.ProgramStatement): TSESTree.Node | nul
 
 export const collectModuleLevelFunctions = (programBody: readonly TSESTree.ProgramStatement[]): NamedFunction[] =>
   programBody.flatMap((statement) => fromDeclaration(unwrapExport(statement)));
-
-export const getFileBasename = (filename: string): string => filename.split(/[\\/]/).pop() ?? filename;

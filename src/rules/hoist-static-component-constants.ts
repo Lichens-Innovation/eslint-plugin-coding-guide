@@ -3,7 +3,7 @@ import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
 import { getChildNodes } from "../utils/ast.utils.js";
-import { isHookName } from "../utils/react.utils.js";
+import { isHookName, startsWithUppercase } from "../utils/react.utils.js";
 
 type LiteralCollection = TSESTree.ArrayExpression | TSESTree.ObjectExpression;
 
@@ -66,7 +66,7 @@ const getComponentOrHookName = (scope: TSESLint.Scope.Scope): string | undefined
 
 const isComponentOrHookName = (name?: string): boolean => {
   if (isBlank(name)) return false;
-  return /^[A-Z]/.test(name) || isHookName(name);
+  return startsWithUppercase(name) || isHookName(name);
 };
 
 export default createRule({

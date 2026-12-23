@@ -2,9 +2,8 @@ import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
 import { getRootIdentifierName } from "../utils/ast.utils.js";
-import { isTestFile, toPosixPath } from "../utils/file.utils.js";
+import { getTestSubjectName, isTestFile } from "../utils/file.utils.js";
 
-const TEST_SUFFIX_RE = /\.(test|spec)\.[cm]?[jt]sx?$/;
 const TEST_FUNCTIONS = new Set(["it", "test"]);
 const DESCRIBE_FUNCTION = "describe";
 
@@ -25,9 +24,6 @@ interface TitleFixArgs {
   title: StaticTitle;
   expected: string;
 }
-
-const toExpectedTitle = (filename: string): string =>
-  (toPosixPath(filename).split("/").pop() ?? "").replace(TEST_SUFFIX_RE, "");
 
 const isTopLevelCall = (statement: TSESTree.ProgramStatement): statement is TopLevelCall =>
   statement.type === "ExpressionStatement" && statement.expression.type === "CallExpression";
@@ -86,7 +82,7 @@ export default createRule({
     if (!isTestFile(context.filename)) return {};
 
     const { sourceCode } = context;
-    const expected = toExpectedTitle(context.filename);
+    const expected = getTestSubjectName(context.filename);
     const data = { expected };
 
     const checkTitle = (describeCall: TSESTree.CallExpression): void => {

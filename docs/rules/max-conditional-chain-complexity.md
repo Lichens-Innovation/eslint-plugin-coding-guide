@@ -4,6 +4,8 @@ Limits how many computed operands a single `||` / `&&` / `??` chain may mix. A c
 
 A chain is checked only when it contains at least one **anchor** operand: an arithmetic/bitwise expression (`a - b`), a comparison on one (`a - b > 0`), or a ternary. It is reported when its **computed** operands (anchors plus calls/`new` with arguments) exceed `max`. Pure boolean chains such as `isA(x) || isB(y)` or `a === 1 || b === 2` are never reported.
 
+Related: [`no-mixed-logical-chain`](no-mixed-logical-chain.md) reports chains that _mix operators_ (`a && (b || c)`), whatever the operands. This rule counts _computed operands_, whether the operators are mixed or not. A chain can trip both.
+
 ## ❌ Incorrect
 
 ```ts

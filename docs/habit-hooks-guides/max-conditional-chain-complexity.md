@@ -2,6 +2,8 @@
 
 **What triggers**: an outermost `||` / `&&` / `??` chain (operators may be mixed) containing at least one anchor — an arithmetic/bitwise expression, a comparison on one, or a ternary — and more computed operands than `max` (default `2`; option `{ max }`). Computed operands are anchors plus calls/`new` with arguments; `await`, optional chains (`?.`) and `as`/`!`/`satisfies` wrappers are looked through, including around nested chains. Pure boolean chains (`isA(x) || isB(y)`, `a === 1 || b === 2`) never trigger. No autofix.
 
+Related: `no-mixed-logical-chain` reports any mix of `&&` / `||` / `??`, whatever the operands. This rule counts computed operands. A chain can trip both.
+
 **Fix**:
 
 1. Give each computed step a named `const` (`rankDiff`, `qualityDiff`) that says what it measures.

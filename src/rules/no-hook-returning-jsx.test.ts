@@ -20,6 +20,14 @@ describe("no-hook-returning-jsx", () => {
         code: "const useWidget = () => <div />;",
         errors: [{ messageId: "hookReturnsJsx", data: { name: "useWidget" } }],
       },
+      {
+        code: "const useBadge = (count: number) => (count > 0 ? <span>{count}</span> : null);",
+        errors: [{ messageId: "hookReturnsJsx", data: { name: "useBadge" } }],
+      },
+      {
+        code: "function useBanner(isOn: boolean) { if (isOn) { return <div />; } return null; }",
+        errors: [{ messageId: "hookReturnsJsx", data: { name: "useBanner" } }],
+      },
     ],
   });
 });

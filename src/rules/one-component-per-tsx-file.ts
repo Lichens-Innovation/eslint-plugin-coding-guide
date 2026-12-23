@@ -4,7 +4,7 @@ import type { TSESTree } from "@typescript-eslint/utils";
 import { createRule } from "../create-rule.js";
 import type { FunctionLike } from "../utils/ast.utils.js";
 import { isTsxFile } from "../utils/file.utils.js";
-import { functionReturnsJsx, isHookName, unwrapComponentFunction } from "../utils/react.utils.js";
+import { functionReturnsJsx, isHookName, startsWithUppercase, unwrapComponentFunction } from "../utils/react.utils.js";
 
 interface ComponentDecl {
   node: TSESTree.Node;
@@ -42,7 +42,7 @@ const DEFAULT_EXPORT_NAME = "default export";
 
 const isComponentName = (name: string): boolean => {
   if (name === DEFAULT_EXPORT_NAME) return true;
-  return /^[A-Z]/.test(name) && !isHookName(name);
+  return startsWithUppercase(name) && !isHookName(name);
 };
 
 const tryAddComponent = ({ found, node, name }: TryAddComponentArgs): void => {

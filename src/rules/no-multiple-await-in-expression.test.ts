@@ -28,6 +28,8 @@ describe("no-multiple-await-in-expression", () => {
       { code: "for await (const chunk of await openStream()) { consume(chunk); }" },
       { code: "if (await isReady()) { await start(); }" },
       { code: "const value = (await getValue()) ?? fallback;" },
+      { code: "const a = await loadA(), b = await loadB();" },
+      { code: "for (let page = await first(); page; page = await next(page)) { consume(page); }" },
     ],
     invalid: [
       {

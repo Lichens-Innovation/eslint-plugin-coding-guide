@@ -7,9 +7,9 @@ Reported patterns:
 - `!` applied to a negatively named boolean, function or member (`isNot…`, `hasNo…`, `canNot…`, `shouldNot…`, …): `!isNotBlank(x)` → `isBlank(x)`, `!user.hasNoPermissions` → `user.hasPermissions`.
 - `!` applied to an inequality: `!(a !== b)` → `a === b`.
 - A declared name made of a negation plus a negative word (variables, functions, class members, interface members): `isNotDisabled` → `isEnabled`, `isNotInvalidEmail` → `isValidEmail`.
-- `!` applied to a `const` that already holds a negation: `const isQuickOnly = !isFullScanDue(); if (!isQuickOnly)` → store `const isFullScan = isFullScanDue()` and negate it where needed. `let` bindings and `!!` coercions are not reported.
+- `!` applied to a `const` whose initializer is a `!` negation: `const isQuickOnly = !isFullScanDue(); if (!isQuickOnly)` → store `const isFullScan = isFullScanDue()` and negate it where needed. Each negated read is reported; the declaration and plain reads are not. `let` bindings and `const x = !!y` coercions are not reported.
 
-`!!value` (boolean coercion) is not reported.
+`!!value` (boolean coercion) is never reported.
 
 ## ❌ Incorrect
 
