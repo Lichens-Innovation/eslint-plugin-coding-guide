@@ -1,3 +1,9 @@
+## [2.9.1](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.9.0...v2.9.1) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** bump dependencies and bun to 1.5.0 ([9fc67c0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/9fc67c0e29ba97b3975d824ff6007b693a438a14))
+
 # [2.9.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.8.0...v2.9.0) (2026-12-23)
 
 ### Features
