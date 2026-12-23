@@ -2,6 +2,7 @@ import { isNullish } from "@lichens-innovation/ts-common";
 import type { TSESLint, TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
+import { getRootIdentifierName } from "../utils/ast.utils.js";
 
 const TEST_FUNCTIONS = new Set(["it", "test", "describe"]);
 const PLACEHOLDER_RE = /%[sdifjop%]/g;
@@ -41,12 +42,6 @@ interface RenameTitleArgs {
   title: string;
   names: string[];
 }
-
-const getRootIdentifierName = (node: TSESTree.Expression): string | null => {
-  if (node.type === "Identifier") return node.name;
-  if (node.type === "MemberExpression") return getRootIdentifierName(node.object);
-  return null;
-};
 
 const isEachCallee = (callee: TSESTree.Expression): callee is TSESTree.MemberExpression =>
   callee.type === "MemberExpression" &&

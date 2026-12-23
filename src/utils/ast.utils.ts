@@ -106,3 +106,12 @@ export const hasNamedImport = ({ program, source, name }: HasNamedImportArgs): b
         (specifier) => specifier.type === "ImportSpecifier" && getImportedName(specifier) === name
       )
   );
+
+/** `it.each\`...\`("x", fn)` → `"it"`: the identifier a call/member/tagged chain starts from. habit-hooks-disable non-essential-comment */
+export const getRootIdentifierName = (node: TSESTree.Node): string | null => {
+  if (node.type === "Identifier") return node.name;
+  if (node.type === "MemberExpression") return getRootIdentifierName(node.object);
+  if (node.type === "CallExpression") return getRootIdentifierName(node.callee);
+  if (node.type === "TaggedTemplateExpression") return getRootIdentifierName(node.tag);
+  return null;
+};

@@ -49,6 +49,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`prefer-some-over-find-check`](prefer-some-over-find-check.md)                       | Prefer `Array#some` over comparing `Array#find`'s result to undefined                                                  |
 | [`prefer-state-updater-form`](prefer-state-updater-form.md)                           | Prefer the updater-function form of a state setter when the new value depends on the current one                       |
 | [`require-aaa-comments`](require-aaa-comments.md)                                     | Require `// arrange`, `// act` and `// assert` comments in multi-statement tests                                       |
+| [`require-filename-describe`](require-filename-describe.md)                           | Require a single top-level `describe` named after the test file, wrapping the whole file                               |
 | [`require-effect-cleanup`](require-effect-cleanup.md)                                 | Require a cleanup return from a `useEffect` that registers a timer/listener/subscription                               |
 | [`require-named-unmount-cleanup`](require-named-unmount-cleanup.md)                   | Require an unmount-only effect to return a cleanup named `onUnmount` instead of an anonymous function                  |
 | [`require-fallback-on-deep-chain`](require-fallback-on-deep-chain.md)                 | Require a `??` fallback on a deep optional chain                                                                       |

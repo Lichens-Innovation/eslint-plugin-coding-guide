@@ -45,6 +45,7 @@ import preferStateUpdaterForm from "./prefer-state-updater-form.js";
 import requireAaaComments from "./require-aaa-comments.js";
 import requireEffectCleanup from "./require-effect-cleanup.js";
 import requireFallbackOnDeepChain from "./require-fallback-on-deep-chain.js";
+import requireFilenameDescribe from "./require-filename-describe.js";
 import requireNamedUnmountCleanup from "./require-named-unmount-cleanup.js";
 import requireNumericEnumInitializer from "./require-numeric-enum-initializer.js";
 import requireUsestateUserefGeneric from "./require-usestate-useref-generic.js";
@@ -98,6 +99,7 @@ export const rules = {
   "require-aaa-comments": requireAaaComments,
   "require-effect-cleanup": requireEffectCleanup,
   "require-fallback-on-deep-chain": requireFallbackOnDeepChain,
+  "require-filename-describe": requireFilenameDescribe,
   "require-named-unmount-cleanup": requireNamedUnmountCleanup,
   "require-numeric-enum-initializer": requireNumericEnumInitializer,
   "require-usestate-useref-generic": requireUsestateUserefGeneric,

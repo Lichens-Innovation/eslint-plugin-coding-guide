@@ -1,6 +1,7 @@
 import type { TSESTree } from "@typescript-eslint/utils";
 
 import { createRule } from "../create-rule.js";
+import { getRootIdentifierName } from "../utils/ast.utils.js";
 
 const TEST_FUNCTIONS = new Set(["it", "test"]);
 const SECTION_RE = /^\s*(arrange|act|assert)\b(?:\s*(?:&|and|\+|\/)\s*(act|assert)\b)?/i;
@@ -8,14 +9,6 @@ const REQUIRED_SECTIONS = ["act", "assert"];
 
 type TestCallback = TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression;
 type BlockBodyCallback = TestCallback & { body: TSESTree.BlockStatement };
-
-const getRootIdentifierName = (node: TSESTree.Node): string | null => {
-  if (node.type === "Identifier") return node.name;
-  if (node.type === "MemberExpression") return getRootIdentifierName(node.object);
-  if (node.type === "CallExpression") return getRootIdentifierName(node.callee);
-  if (node.type === "TaggedTemplateExpression") return getRootIdentifierName(node.tag);
-  return null;
-};
 
 const isTestCallback = (node: TSESTree.CallExpressionArgument): node is TestCallback =>
   node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression";

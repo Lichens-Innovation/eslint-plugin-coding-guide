@@ -98,6 +98,7 @@ const CODING_GUIDE_ENFORCED_RULES = [
   "prefer-each-table",
   "prefer-get-error-message",
   "require-aaa-comments",
+  "require-filename-describe",
 ];
 
 const catalogueSmells = Object.entries(CATALOGUE_SEVERITY).map(([smell, severity]) => [smell, { severity }]);
