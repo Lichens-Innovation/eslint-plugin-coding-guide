@@ -14,8 +14,24 @@ ruleTester.run("no-double-negation", rule, {
     { code: `const hasValue = !!value;` },
     { code: `if (!(a === b)) doSomething();` },
     { code: `const options = { isNotDisabled: true };` },
+    { code: `const isQuickOnly = !isFullScanDue(); if (isQuickOnly) skip();` },
+    { code: `const isFullScan = isFullScanDue(); if (!isFullScan) skip();` },
+    { code: `let isQuickOnly = !isFullScanDue(); if (!isQuickOnly) scan();` },
+    { code: `const hasValue = !!value; if (!hasValue) skip();` },
+    { code: `const isEmpty = !items.length; const hasItems = !!isEmpty;` },
   ],
   invalid: [
+    {
+      code: `const isQuickOnly = !this.isFullScanDue(); if (!isQuickOnly) scan();`,
+      errors: [{ messageId: "negatedNegationAlias", data: { name: "isQuickOnly" } }],
+    },
+    {
+      code: `const isEmpty = !items.length; render(!isEmpty ? list : placeholder); log(!isEmpty);`,
+      errors: [
+        { messageId: "negatedNegationAlias", data: { name: "isEmpty" } },
+        { messageId: "negatedNegationAlias", data: { name: "isEmpty" } },
+      ],
+    },
     {
       code: `if (!isNotBlank(value)) doSomething();`,
       errors: [{ messageId: "negatedNegativeName", data: { name: "isNotBlank", positive: "isBlank" } }],
