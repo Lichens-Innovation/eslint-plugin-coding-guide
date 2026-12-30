@@ -2,6 +2,7 @@ import filenameConventionByExportShape from "./filename-convention-by-export-sha
 import hoistStaticComponentConstants from "./hoist-static-component-constants.js";
 import maxConditionalChainComplexity from "./max-conditional-chain-complexity.js";
 import maxFilesPerFolder from "./max-files-per-folder.js";
+import maxMutableRefs from "./max-mutable-refs.js";
 import maxParamsProject from "./max-params-project.js";
 import noBindThis from "./no-bind-this.js";
 import noBooleanLiteralCompare from "./no-boolean-literal-compare.js";
@@ -56,6 +57,7 @@ export const rules = {
   "hoist-static-component-constants": hoistStaticComponentConstants,
   "max-conditional-chain-complexity": maxConditionalChainComplexity,
   "max-files-per-folder": maxFilesPerFolder,
+  "max-mutable-refs": maxMutableRefs,
   "max-params-project": maxParamsProject,
   "no-bind-this": noBindThis,
   "no-boolean-literal-compare": noBooleanLiteralCompare,
