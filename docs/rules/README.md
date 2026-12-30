@@ -8,6 +8,7 @@ All rules live under the `coding-guide/` namespace and are enabled by `configs.r
 | [`hoist-static-component-constants`](hoist-static-component-constants.md)             | Disallow a static array/object literal declared inside a component body                                                |
 | [`max-conditional-chain-complexity`](max-conditional-chain-complexity.md)             | Limit the number of computed operands mixed in a single `\|\|` / `&&` / `??` chain                                     |
 | [`max-files-per-folder`](max-files-per-folder.md)                                     | Enforce a maximum number of source files per folder                                                                    |
+| [`max-mutable-refs`](max-mutable-refs.md)                                             | Limit the number of mutable `useRef` values (written through `.current`) in a single component or hook                 |
 | [`max-params-project`](max-params-project.md)                                         | Enforce a maximum number of parameters on project-owned functions                                                      |
 | [`no-bind-this`](no-bind-this.md)                                                     | Disallow `.bind(this)` — use an arrow function instead                                                                 |
 | [`no-boolean-literal-compare`](no-boolean-literal-compare.md)                         | Disallow comparing a boolean to `true`/`false` — use the value or its negation directly                                |
