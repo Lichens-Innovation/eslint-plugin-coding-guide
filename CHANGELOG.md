@@ -1,3 +1,9 @@
+# [2.10.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.9.1...v2.10.0) (2026-12-30)
+
+### Features
+
+* **rules:** add max-mutable-refs rule ([#35](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/35)) ([93c8e62](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/93c8e62bb7dcfd2de1db7073aec55f331cec9038))
+
 ## [2.9.1](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.9.0...v2.9.1) (2026-12-23)
 
 ### Bug Fixes
