@@ -1,3 +1,9 @@
+# [2.11.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.10.0...v2.11.0) (2026-12-31)
+
+### Features
+
+* **rules:** allow style hooks below their component in no-hook-in-component-file ([#36](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/issues/36)) ([df60608](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/commit/df606080185f3b36fe65b3c20f6d38419f45f17d))
+
 # [2.10.0](https://github.com/Lichens-Innovation/eslint-plugin-coding-guide/compare/v2.9.1...v2.10.0) (2026-12-30)
 
 ### Features
