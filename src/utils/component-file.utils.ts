@@ -10,6 +10,11 @@ export interface NamedFunction {
   fn: FunctionLike;
 }
 
+// Style factories and style hooks (createStyles, useStyles) are component styling, not reusable logic. habit-hooks-disable non-essential-comment
+const STYLE_NAME_RE = /Styles$/;
+
+export const isStyleName = (name: string): boolean => STYLE_NAME_RE.test(name);
+
 export const isComponent = ({ name, fn }: NamedFunction): boolean =>
   startsWithUppercase(name) && functionReturnsJsx(fn);
 
